@@ -10,6 +10,11 @@ and the Rust API is additive only within `4.x` (README, "Versioning").
 
 ## [Unreleased]
 
+### Security
+
+- `serde_json` 1.0.151 -> 1.0.157 (RUSTSEC-2026-0649, -0650, -0659), a lock-only bump
+  that clears the cargo-deny advisories check.
+
 ### Changed
 
 - Supply chain (`supply-chain/`, #70): `cargo vet` now imports the Bytecode Alliance, Embark,
