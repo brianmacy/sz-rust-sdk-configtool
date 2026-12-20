@@ -38,8 +38,7 @@ returns the full string.
 ## Supported platforms
 
 Linux x86_64 / arm64 with glibc >= 2.34 (RHEL 9+, Amazon Linux 2023, Ubuntu
-22.04+, Debian 12+), macOS 15+ arm64, Windows x64. The glibc floor matches
-G2's anylinux builds; **RHEL 8 (glibc 2.28) is not supported** by these
+22.04+, Debian 12+), macOS 15+ arm64, Windows x64. **RHEL 8 (glibc 2.28) is not supported** by these
 binaries: RHEL 8 users build from source with the Rust library.
 
 **Python is Linux only** (x86_64 / arm64, `manylinux_2_34`): Senzing's Python
@@ -172,9 +171,8 @@ macOS; the clang install's on Linux, e.g. Ubuntu package `llvm-<major>`).
 * **Unsigned binaries.** No release binary is code-signed: no Authenticode
   signature on the Windows DLLs, no macOS `codesign` / notarization of the
   dylibs or `.node`. Integrity and origin come from
-  `SHA256SUMS` + the build-provenance attestation (below). G2 signs both
-  (Authenticode, and macOS codesign + notarization); doing the same here is
-  future work (it needs signing identities/secrets in the release job).
+  `SHA256SUMS` + the build-provenance attestation (below). Authenticode signing and macOS
+  codesign + notarization are future work (it needs signing identities/secrets in the release job).
 * **macOS Gatekeeper.** A browser download carries the
   `com.apple.quarantine` attribute, and Gatekeeper may refuse to load an
   unsigned, quarantined library. After verifying the download, remove it:
@@ -218,40 +216,37 @@ Linux binutils (`objdump`, `readelf`, `nm`) or their llvm equivalents.
 `package-java.sh` / `package-dotnet.sh` accept `--allow-partial` for local
 single-platform packages; release CI never passes it.
 
-## Toolchain alignment with G2
+## Toolchain pins
 
-Every pin matches G2 (`~/dev/v4/G2`) where G2 pins the tool. Runner labels are
-the standard GitHub-hosted images of G2's larger/self-hosted runners.
+Every release tool is pinned. Runner labels are standard GitHub-hosted images.
 
-| Tool | Here | G2 source |
-|---|---|---|
-| Rust | `1.97.0` (`rust-toolchain.toml`); MSRV 1.88 still declared + checked in CI | `rust-toolchain.toml:26` |
-| zig | `0.16.0`, sha256 linux x86_64 / aarch64 identical | `.github/workflows/build_anylinux_amd.yml:62,65`, `build_anylinux_arm.yml:54,57` |
-| cargo-zigbuild | `0.22.3` | `build_anylinux_amd.yml:66`, `build_anylinux_arm.yml:58` |
-| glibc floor | `2.34` via `*-unknown-linux-gnu.2.34` | `dev/scripts/verify-glibc-ceiling.sh:25` |
-| glibc gate | `gates/check-glibc-ceiling.sh` — port (same `objdump -T` + `sort -V`) | `dev/scripts/verify-glibc-ceiling.sh:51` |
-| export gate | `gates/check-exports.sh` — same nm/dumpbin-vs-baseline method, stricter | `dev/scripts/verify-export-surface.sh:59` |
-| macOS floor | `MACOSX_DEPLOYMENT_TARGET=15.0` | `dev/CMakeLists.txt:69` |
-| MSVC linker | explicit `CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER` (vswhere) | `.claude/faqs/building/main-product-build.md:163-167` |
-| JDK | Temurin `21.0.12.1+1`, sha256-verified (all 4 hosts) | `build_macos.yml:505-508` (Linux: `openjdk-21-jdk`, `build_anylinux_amd.yml:291`) |
-| Maven | `3.9.16`, sha512-verified | `build_anylinux_amd.yml:344-345` |
-| .NET SDK | `8.0.x` (`actions/setup-dotnet`) | `build_anylinux_amd.yml:397` |
-| Python | `3.12` (`actions/setup-python`) | `build_win.yml:560` |
-| Linux x64 runner | `ubuntu-24.04` | `Ubuntu-24.04-16Core`, `build_anylinux_amd.yml:145` |
-| Linux arm64 runner | `ubuntu-24.04-arm` | `Ubuntu-24.04-16Core-ARM`, `build_anylinux_arm.yml:102` |
-| macOS runner | `macos-26` | `macos-26-xlarge`, `build_macos.yml:129` |
-| Windows runner | `windows-2025` | `Windows-2025-16Core`, `build_win.yml:123` |
-| maturin | `1.15.0` — **G2 pins none**; Dependabot-tracked within `bindings/python/pyproject.toml` (`>=1.9,<2`), verified | — |
-| Node / npm | `22.18.0` (npm 10.9.3 bundled) — **G2 pins none**; lowest the Node tests support | — |
-| CMake / Ninja | runner image — **G2 pins none** (apt `cmake ninja-build`, `docker-anylinux/Dockerfile:23`); `bindings/cpp` needs CMake >= 3.20 | — |
-| cargo-cyclonedx | `0.5.9` — **G2 pins none** | — |
-| cargo-deny | `0.20.2` prebuilt `x86_64-unknown-linux-musl`, sha256-verified (`security.yml`, every PR) — **G2 pins none** | — |
-| cargo-audit / cargo-vet | `cargo install --locked`, unpinned; weekly + tags + manual only (`security.yml`) — **G2 pins none** (`security-scan.yml:112`, unpinned) | — |
+| Tool | Pin |
+|---|---|
+| Rust | `1.97.0` (`rust-toolchain.toml`); MSRV 1.88 still declared + checked in CI |
+| zig | `0.16.0`, sha256 linux x86_64 / aarch64 identical |
+| cargo-zigbuild | `0.22.3` |
+| glibc floor | `2.34` via `*-unknown-linux-gnu.2.34` |
+| glibc gate | `gates/check-glibc-ceiling.sh` (`objdump -T` + `sort -V`) |
+| export gate | `gates/check-exports.sh` (nm/dumpbin vs a committed baseline) |
+| macOS floor | `MACOSX_DEPLOYMENT_TARGET=15.0` |
+| MSVC linker | explicit `CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER` (vswhere) |
+| JDK | Temurin `21.0.12.1+1`, sha256-verified (all 4 hosts) |
+| Maven | `3.9.16`, sha512-verified |
+| .NET SDK | `8.0.x` (`actions/setup-dotnet`) |
+| Python | `3.12` (`actions/setup-python`) |
+| Linux x64 runner | `ubuntu-24.04` |
+| Linux arm64 runner | `ubuntu-24.04-arm` |
+| macOS runner | `macos-26` |
+| Windows runner | `windows-2025` |
+| maturin | `1.15.0`; Dependabot-tracked within `bindings/python/pyproject.toml` (`>=1.9,<2`), verified |
+| Node / npm | `22.18.0` (npm 10.9.3 bundled); lowest the Node tests support |
+| CMake / Ninja | runner image (apt `cmake ninja-build`); `bindings/cpp` needs CMake >= 3.20 |
+| cargo-cyclonedx | `0.5.9` |
+| cargo-deny | `0.20.2` prebuilt `x86_64-unknown-linux-musl`, sha256-verified (`security.yml`, every PR) |
+| cargo-audit / cargo-vet | `cargo install --locked`, unpinned; weekly + tags + manual only (`security.yml`) |
 
 JDK, Maven and Node are downloaded by `install-tools.sh` and checked against
 the sha256/sha512 in `config.yaml` instead of using `actions/setup-java` /
-`setup-node`: that is how G2 provisions the JDK (`build_macos.yml:505-508`)
-and Maven (`build_anylinux_amd.yml:344-345`) — fetched and hash-checked —
-and Node follows the same rule. It keeps one pinned, verified version identical on
+`setup-node`: the JDK, Maven and Node are fetched and hash-checked. It keeps one pinned, verified version identical on
 all four hosts and in local runs (the scripts work outside GitHub Actions),
 and no action's floating "latest patch" can change a release build.

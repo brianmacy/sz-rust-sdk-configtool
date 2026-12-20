@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the pinned build tools for one release target into ${SZ_TOOLS_DIR}
 # (default ${CARGO_TARGET_DIR}/sz-tools). Versions/hashes: packaging/config.yaml
-# (aligned with G2; see packaging/README.md "Toolchain alignment").
+# (see packaging/README.md "Toolchain pins").
 # Every download is verified:
 #   * Rust: rust-toolchain.toml via rustup (rustup verifies dist hashes)
 #   * zig, JDK, Node: sha256 from config.yaml; Maven: sha512 from config.yaml

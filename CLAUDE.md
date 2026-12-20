@@ -75,7 +75,7 @@ This library provides the programmatic interface ("how") - proper usage requires
   BOM `EXEC_ORDER`), omitting stored BOM columns (`FTYPE_ID`, `EXEC_ORDER`,
   and for expression `FELEM_REQ`). The engine reads these columns; use
   `get_config_section("CFG_EFBOM" | "CFG_CFBOM" | "CFG_DFBOM")` for the raw
-  rows (G2's `sz_configtool` CLI reads the raw rows for its call views).
+  rows (the `sz_configtool` CLI reads the raw rows for its call views).
 - No `describe_*`/view layer in the library or bindings; further presentation
   belongs to the CLI.
 

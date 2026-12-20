@@ -162,7 +162,7 @@ matters only to range resolvers (README, "Versioning").
 - **BREAKING (Rust API and C ABI; covered by the `SZCONFIGTOOL_ABI_VERSION` 2 bump below):**
   the never-functional placeholder functions, 34 in all. Reason: none ever did anything (they
   always returned `NotImplemented` / a "not yet implemented" `InvalidInput`, or returned the
-  config unchanged ignoring their arguments) and nothing calls them: G2's `sz-tools` and the
+  config unchanged ignoring their arguments) and nothing calls them: the Senzing `sz-tools` and the
   Python `sz_configtool` do not.
   - Modules `functions::{matching, scoring, candidate, validation}` entirely:
     `add_/delete_/get_/set_/remove_*_function` and `list_*_functions` for each (24
@@ -187,7 +187,7 @@ matters only to range resolvers (README, "Versioning").
   `hashes` group and its typed wrappers in every binding (`invoke` now reports
   `INVALID_INPUT` "unknown function"). Reason: they required `SYS_OOM` to be an object, but in
   real configurations (and the shipped template) `SYS_OOM` is an array of OOM rows, so the adds
-  were silent no-ops and the deletes always `NOT_FOUND`; G2's own CLI retired the commands.
+  were silent no-ops and the deletes always `NOT_FOUND`; the `sz_configtool` CLI retired the commands.
 
 ### Changed
 
@@ -283,12 +283,11 @@ matters only to range resolvers (README, "Versioning").
   instead of `INTERNAL`).
 - `command_processor`: `addComparisonThreshold` with feature `ALL` (any case) always failed
   with `MissingField("ftype_code")` (the processor turned `ALL` into `None`). It now passes the
-  code through, so the library stores the all-features sentinel `FTYPE_ID 0`, as G2's CLI does.
+  code through, so the library stores the all-features sentinel `FTYPE_ID 0`, as the `sz_configtool` CLI does.
 - `calls::expression::add_expression_call` stored BOM `FTYPE_ID -1` for an element-list item
   with feature `"PARENT"`: a `.filter(!"PARENT")` dropped it before the intended `parent -> 0`
-  branch ran. It now stores `0` (case-insensitive), the G2 parent feature link
-  (`EFBomConfig::PARENT_FEATURE_LINKED_FTYPE`, `G2/dev/libs/configTables/EFBomConfig.cpp:26`;
-  `-1` = `WILDCARDED_FTYPE`, any feature, `:27`), matching Senzing's Python configtool
+  branch ran. It now stores `0` (case-insensitive), the parent feature link
+  (`-1` = any feature), matching Senzing's Python configtool
   (`G2ConfigTool.py:3079,3120` store 0; `:3569` reads 0 back as `featureLink: parent`). An
   absent feature still stores `-1`. Comparison/distinct call BOMs are unchanged (they require a
   real FTYPE).

@@ -2,9 +2,8 @@
 # Verify that every shipped Linux shared object (.so, .node, Python extension)
 # references no glibc symbol version newer than the ceiling.
 #
-# Port of G2 dev/scripts/verify-glibc-ceiling.sh (same method: `objdump -T`
-# dynamic symbol table, newest GLIBC_x.y via `sort -V`). Differences: searches
-# the whole directory tree (our layout has no lib/ + bin/ split), recognises
+# Method: `objdump -T` dynamic symbol table, newest GLIBC_x.y via `sort -V`.
+# Searches the whole directory tree (our layout has no lib/ + bin/ split), recognises
 # ELF files by magic instead of name, and fails when it finds no ELF at all.
 # Static archives (.a) have no dynamic symbol table and are skipped.
 #

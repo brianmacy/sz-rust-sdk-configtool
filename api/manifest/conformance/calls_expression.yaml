@@ -63,8 +63,8 @@ cases:
         - {required: "Yes"}
     expect: {error: MISSING_FIELD}
 
-  # BOM feature "parent" (any case) = G2 parent feature link, FTYPE_ID 0
-  # (EFBomConfig::PARENT_FEATURE_LINKED_FTYPE); absent = -1 (WILDCARDED_FTYPE);
+  # BOM feature "parent" (any case) = parent feature link, FTYPE_ID 0;
+  # absent = -1 (wildcard: any feature);
   # a feature code = its FTYPE_ID.
   - name: add_parent_bom_feature_is_stored_as_zero
     steps:

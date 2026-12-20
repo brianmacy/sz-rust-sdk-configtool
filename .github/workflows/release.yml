@@ -49,8 +49,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Runner images = GitHub-hosted equivalents of G2's build legs
-          # (packaging/README.md "Toolchain alignment").
+          # Standard GitHub-hosted runner images (packaging/README.md "Toolchain pins").
           - target: linux-x64
             runner: ubuntu-24.04
           - target: linux-arm64

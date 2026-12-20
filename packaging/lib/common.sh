@@ -157,8 +157,7 @@ native_path() {
 
 # msvc_tool <exe>: absolute path of an MSVC x64 host/target tool (link.exe,
 # dumpbin.exe, lib.exe) located with vswhere. Used instead of PATH lookup
-# because Git Bash's /usr/bin/link.exe shadows MSVC's linker (G2 pitfall:
-# .claude/faqs/building/main-product-build.md "Rust linker").
+# because Git Bash's /usr/bin/link.exe shadows MSVC's linker.
 msvc_tool() {
     local vswhere="C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
     [[ -x "${vswhere}" ]] || die "vswhere.exe not found; MSVC build tools are required"

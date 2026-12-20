@@ -8,9 +8,8 @@
 #   szconfigtool_py.exports     pyo3 extension     (PyInit_* only)
 #
 # A per-OS baseline <name>.<linux|macos|windows>.exports wins when present.
-# Same approach as G2 dev/scripts/verify-export-surface.sh (nm / dumpbin vs a
-# committed list; the lists are NOT fed to the linker), but stricter: every
-# defined dynamic symbol counts (not only text), and a library without a
+# Compares nm / dumpbin output against a committed list (the lists are NOT fed
+# to the linker). Every defined dynamic symbol counts (not only text), and a library without a
 # baseline fails instead of being skipped.
 #
 # Usage: packaging/gates/check-exports.sh <dir>
