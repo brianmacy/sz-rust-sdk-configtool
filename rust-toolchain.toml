@@ -1,4 +1,4 @@
-# Pinned Rust toolchain (identical to G2 rust-toolchain.toml) for every cargo invocation in this repository (CI,
+# Pinned Rust toolchain for every cargo invocation in this repository (CI,
 # release packaging, local rustup users). Bump deliberately, in its own commit.
 #
 # The MSRV stays declared separately in Cargo.toml ([workspace.package]

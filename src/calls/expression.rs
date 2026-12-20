@@ -152,8 +152,8 @@ pub fn add_expression_call(
         // EXEC_ORDER is 1-based over the element list.
         let bom_exec_order = idx as i64 + 1;
 
-        // Determine BOM FTYPE_ID (G2 EFBomConfig.cpp: 0 = PARENT_FEATURE_LINKED_FTYPE,
-        // -1 = WILDCARDED_FTYPE). "PARENT" (any case) is the parent feature link.
+        // Determine BOM FTYPE_ID (0 = parent feature link,
+        // -1 = wildcard: any feature). "PARENT" (any case) is the parent feature link.
         let bom_ftype_id = match feature_opt.as_deref() {
             Some(f) if f.eq_ignore_ascii_case("PARENT") => 0,
             Some(f) => lookup_feature_id(config, f)?,
@@ -694,9 +694,9 @@ mod tests {
         assert_eq!(efbom["EXEC_ORDER"], json!(1));
     }
 
-    /// BOM feature "PARENT" (any case) is the G2 parent feature link, stored as
-    /// FTYPE_ID 0 (EFBomConfig::PARENT_FEATURE_LINKED_FTYPE); an absent feature
-    /// stays FTYPE_ID -1 (WILDCARDED_FTYPE); a real code stores its FTYPE_ID.
+    /// BOM feature "PARENT" (any case) is the parent feature link, stored as
+    /// FTYPE_ID 0; an absent feature
+    /// stays FTYPE_ID -1 (wildcard: any feature); a real code stores its FTYPE_ID.
     #[test]
     fn test_add_expression_call_bom_parent_feature_link() {
         let config = r#"{"G2_CONFIG": {

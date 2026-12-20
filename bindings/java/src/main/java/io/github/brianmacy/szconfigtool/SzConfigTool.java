@@ -1460,9 +1460,9 @@ public final class SzConfigTool {
      * in the record (see list_expression_calls). EFCALL_ID is auto-allocated (max + 1, floor
      * 1000). Check order: EFCALL_ID allocation (MISSING_SECTION if CFG_EFCALL absent), efunc,
      * feature, element, exactly-one rule, exec order, expression_feature, element list, then
-     * MISSING_SECTION if CFG_EFBOM absent. BOM FTYPE_ID sentinels (G2 EFBomConfig.cpp): 0 =
-     * parent feature link, -1 = any feature. The BOM-feature column is not rendered by
-     * get/list_expression_calls; read raw rows with get_config_section("CFG_EFBOM").
+     * MISSING_SECTION if CFG_EFBOM absent. BOM FTYPE_ID sentinels: 0 = parent feature link, -1
+     * = any feature. The BOM-feature column is not rendered by get/list_expression_calls; read
+     * raw rows with get_config_section("CFG_EFBOM").
      *
      * <p>Wire name: {@code add_expression_call}; group: {@code calls_expression}.
      *
@@ -1474,12 +1474,11 @@ public final class SzConfigTool {
      * missing element/required = MISSING_FIELD). One CFG_EFBOM row per item, EXEC_ORDER =
      * 1-based list position. element: global CFG_FELEM lookup (case-insensitive) or NOT_FOUND.
      * required: stored verbatim in FELEM_REQ (not validated or normalized). feature: absent
-     * stores BOM FTYPE_ID -1 (G2 WILDCARDED_FTYPE: any feature in the record carrying the
-     * element); "PARENT" (case-insensitive) stores BOM FTYPE_ID 0 (G2
-     * PARENT_FEATURE_LINKED_FTYPE: the feature that triggered the call); otherwise a feature
-     * code (case-insensitive) or NOT_FOUND. The element is NOT checked for membership in that
-     * feature. [] is allowed. Shape: <code>[{element: string, required: string, feature?:
-     * string}]</code>.
+     * stores BOM FTYPE_ID -1 (wildcard: any feature in the record carrying the element);
+     * "PARENT" (case-insensitive) stores BOM FTYPE_ID 0 (parent feature link: the feature that
+     * triggered the call); otherwise a feature code (case-insensitive) or NOT_FOUND. The
+     * element is NOT checked for membership in that feature. [] is allowed. Shape:
+     * <code>[{element: string, required: string, feature?: string}]</code>.
      * @param isVirtual <code>is_virtual</code> (str) Stored verbatim in IS_VIRTUAL (not validated or
      * normalized; the Rust <code>new()</code> default is "No").
      * @param options optional arguments ({@code null} = none); see {@link AddExpressionCallOptions}
@@ -1505,9 +1504,9 @@ public final class SzConfigTool {
      * in the record (see list_expression_calls). EFCALL_ID is auto-allocated (max + 1, floor
      * 1000). Check order: EFCALL_ID allocation (MISSING_SECTION if CFG_EFCALL absent), efunc,
      * feature, element, exactly-one rule, exec order, expression_feature, element list, then
-     * MISSING_SECTION if CFG_EFBOM absent. BOM FTYPE_ID sentinels (G2 EFBomConfig.cpp): 0 =
-     * parent feature link, -1 = any feature. The BOM-feature column is not rendered by
-     * get/list_expression_calls; read raw rows with get_config_section("CFG_EFBOM").
+     * MISSING_SECTION if CFG_EFBOM absent. BOM FTYPE_ID sentinels: 0 = parent feature link, -1
+     * = any feature. The BOM-feature column is not rendered by get/list_expression_calls; read
+     * raw rows with get_config_section("CFG_EFBOM").
      *
      * <p>Wire name: {@code add_expression_call}; group: {@code calls_expression}.
      *
@@ -1519,12 +1518,11 @@ public final class SzConfigTool {
      * missing element/required = MISSING_FIELD). One CFG_EFBOM row per item, EXEC_ORDER =
      * 1-based list position. element: global CFG_FELEM lookup (case-insensitive) or NOT_FOUND.
      * required: stored verbatim in FELEM_REQ (not validated or normalized). feature: absent
-     * stores BOM FTYPE_ID -1 (G2 WILDCARDED_FTYPE: any feature in the record carrying the
-     * element); "PARENT" (case-insensitive) stores BOM FTYPE_ID 0 (G2
-     * PARENT_FEATURE_LINKED_FTYPE: the feature that triggered the call); otherwise a feature
-     * code (case-insensitive) or NOT_FOUND. The element is NOT checked for membership in that
-     * feature. [] is allowed. Shape: <code>[{element: string, required: string, feature?:
-     * string}]</code>.
+     * stores BOM FTYPE_ID -1 (wildcard: any feature in the record carrying the element);
+     * "PARENT" (case-insensitive) stores BOM FTYPE_ID 0 (parent feature link: the feature that
+     * triggered the call); otherwise a feature code (case-insensitive) or NOT_FOUND. The
+     * element is NOT checked for membership in that feature. [] is allowed. Shape:
+     * <code>[{element: string, required: string, feature?: string}]</code>.
      * @param isVirtual <code>is_virtual</code> (str) Stored verbatim in IS_VIRTUAL (not validated or
      * normalized; the Rust <code>new()</code> default is "No").
      * @param options optional arguments ({@code null} = none); see {@link AddExpressionCallOptions}
@@ -1665,7 +1663,7 @@ public final class SzConfigTool {
      * @param efcallId <code>efcall_id</code> (int) Stored as EFCALL_ID. NOT validated — the call need not
      * exist.
      * @param ftypeId <code>ftype_id</code> (int) The ELEMENT's feature id, stored verbatim as BOM FTYPE_ID.
-     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the G2 parent feature link (same as
+     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the parent feature link (same as
      * add_expression_call's feature "PARENT"); -1 (any feature) is not addable here; NOT
      * validated against CFG_FTYPE.
      * @param felemId <code>felem_id</code> (int) Stored verbatim as FELEM_ID. NOT validated against
@@ -1693,7 +1691,7 @@ public final class SzConfigTool {
      * @param efcallId <code>efcall_id</code> (int) Stored as EFCALL_ID. NOT validated — the call need not
      * exist.
      * @param ftypeId <code>ftype_id</code> (int) The ELEMENT's feature id, stored verbatim as BOM FTYPE_ID.
-     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the G2 parent feature link (same as
+     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the parent feature link (same as
      * add_expression_call's feature "PARENT"); -1 (any feature) is not addable here; NOT
      * validated against CFG_FTYPE.
      * @param felemId <code>felem_id</code> (int) Stored verbatim as FELEM_ID. NOT validated against
@@ -1729,7 +1727,7 @@ public final class SzConfigTool {
      * @param efcallId <code>efcall_id</code> (int) Stored as EFCALL_ID. NOT validated — the call need not
      * exist.
      * @param ftypeId <code>ftype_id</code> (int) The ELEMENT's feature id, stored verbatim as BOM FTYPE_ID.
-     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the G2 parent feature link (same as
+     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the parent feature link (same as
      * add_expression_call's feature "PARENT"); -1 (any feature) is not addable here; NOT
      * validated against CFG_FTYPE.
      * @param felemId <code>felem_id</code> (int) Stored verbatim as FELEM_ID. NOT validated against
@@ -1759,7 +1757,7 @@ public final class SzConfigTool {
      * @param efcallId <code>efcall_id</code> (int) Stored as EFCALL_ID. NOT validated — the call need not
      * exist.
      * @param ftypeId <code>ftype_id</code> (int) The ELEMENT's feature id, stored verbatim as BOM FTYPE_ID.
-     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the G2 parent feature link (same as
+     * &lt; 0 = INVALID_INPUT; 0 is accepted and is the parent feature link (same as
      * add_expression_call's feature "PARENT"); -1 (any feature) is not addable here; NOT
      * validated against CFG_FTYPE.
      * @param felemId <code>felem_id</code> (int) Stored verbatim as FELEM_ID. NOT validated against

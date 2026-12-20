@@ -216,7 +216,7 @@ mod tests {
 
     #[test]
     fn test_removed_hash_functions_are_unknown() {
-        // Removed in ABI 2: SYS_OOM is an array in real configs and G2's CLI
+        // Removed in ABI 2: SYS_OOM is an array in real configs and the sz_configtool CLI
         // retired the commands.
         for name in [
             "add_to_name_hash",

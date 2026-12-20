@@ -930,13 +930,12 @@ def add_expression_call(
             missing element/required = MISSING_FIELD). One CFG_EFBOM row per item,
             EXEC_ORDER = 1-based list position. element: global CFG_FELEM lookup
             (case-insensitive) or NOT_FOUND. required: stored verbatim in FELEM_REQ (not
-            validated or normalized). feature: absent stores BOM FTYPE_ID -1 (G2
-            WILDCARDED_FTYPE: any feature in the record carrying the element); "PARENT"
-            (case-insensitive) stores BOM FTYPE_ID 0 (G2 PARENT_FEATURE_LINKED_FTYPE:
-            the feature that triggered the call); otherwise a feature code
-            (case-insensitive) or NOT_FOUND. The element is NOT checked for membership
-            in that feature. [] is allowed. Shape: ``[{element: string, required:
-            string, feature?: string}]``.
+            validated or normalized). feature: absent stores BOM FTYPE_ID -1 (wildcard:
+            any feature in the record carrying the element); "PARENT" (case-insensitive)
+            stores BOM FTYPE_ID 0 (parent feature link: the feature that triggered the
+            call); otherwise a feature code (case-insensitive) or NOT_FOUND. The element
+            is NOT checked for membership in that feature. [] is allowed. Shape:
+            ``[{element: string, required: string, feature?: string}]``.
         ftype_code: Feature code (case-insensitive) or NOT_FOUND; "ALL"
             (case-insensitive) = absent; absent stores FTYPE_ID -1. ``None`` omits it.
         felem_code: Element code (case-insensitive) or NOT_FOUND; "N/A"
@@ -966,9 +965,9 @@ def add_expression_call(
         (max + 1, floor 1000). Check order: EFCALL_ID allocation (MISSING_SECTION if
         CFG_EFCALL absent), efunc, feature, element, exactly-one rule, exec order,
         expression_feature, element list, then MISSING_SECTION if CFG_EFBOM absent. BOM
-        FTYPE_ID sentinels (G2 EFBomConfig.cpp): 0 = parent feature link, -1 = any
-        feature. The BOM-feature column is not rendered by get/list_expression_calls;
-        read raw rows with get_config_section("CFG_EFBOM").
+        FTYPE_ID sentinels: 0 = parent feature link, -1 = any feature. The BOM-feature
+        column is not rendered by get/list_expression_calls; read raw rows with
+        get_config_section("CFG_EFBOM").
     """
 
 def add_expression_call_result(
@@ -994,13 +993,12 @@ def add_expression_call_result(
             missing element/required = MISSING_FIELD). One CFG_EFBOM row per item,
             EXEC_ORDER = 1-based list position. element: global CFG_FELEM lookup
             (case-insensitive) or NOT_FOUND. required: stored verbatim in FELEM_REQ (not
-            validated or normalized). feature: absent stores BOM FTYPE_ID -1 (G2
-            WILDCARDED_FTYPE: any feature in the record carrying the element); "PARENT"
-            (case-insensitive) stores BOM FTYPE_ID 0 (G2 PARENT_FEATURE_LINKED_FTYPE:
-            the feature that triggered the call); otherwise a feature code
-            (case-insensitive) or NOT_FOUND. The element is NOT checked for membership
-            in that feature. [] is allowed. Shape: ``[{element: string, required:
-            string, feature?: string}]``.
+            validated or normalized). feature: absent stores BOM FTYPE_ID -1 (wildcard:
+            any feature in the record carrying the element); "PARENT" (case-insensitive)
+            stores BOM FTYPE_ID 0 (parent feature link: the feature that triggered the
+            call); otherwise a feature code (case-insensitive) or NOT_FOUND. The element
+            is NOT checked for membership in that feature. [] is allowed. Shape:
+            ``[{element: string, required: string, feature?: string}]``.
         ftype_code: Feature code (case-insensitive) or NOT_FOUND; "ALL"
             (case-insensitive) = absent; absent stores FTYPE_ID -1. ``None`` omits it.
         felem_code: Element code (case-insensitive) or NOT_FOUND; "N/A"
@@ -1029,9 +1027,9 @@ def add_expression_call_result(
         (max + 1, floor 1000). Check order: EFCALL_ID allocation (MISSING_SECTION if
         CFG_EFCALL absent), efunc, feature, element, exactly-one rule, exec order,
         expression_feature, element list, then MISSING_SECTION if CFG_EFBOM absent. BOM
-        FTYPE_ID sentinels (G2 EFBomConfig.cpp): 0 = parent feature link, -1 = any
-        feature. The BOM-feature column is not rendered by get/list_expression_calls;
-        read raw rows with get_config_section("CFG_EFBOM").
+        FTYPE_ID sentinels: 0 = parent feature link, -1 = any feature. The BOM-feature
+        column is not rendered by get/list_expression_calls; read raw rows with
+        get_config_section("CFG_EFBOM").
     """
 
 def delete_expression_call(
@@ -1124,7 +1122,7 @@ def add_expression_call_element(
         config_json: The configuration JSON (opaque).
         efcall_id: Stored as EFCALL_ID. NOT validated — the call need not exist.
         ftype_id: The ELEMENT's feature id, stored verbatim as BOM FTYPE_ID. < 0 =
-            INVALID_INPUT; 0 is accepted and is the G2 parent feature link (same as
+            INVALID_INPUT; 0 is accepted and is the parent feature link (same as
             add_expression_call's feature "PARENT"); -1 (any feature) is not addable
             here; NOT validated against CFG_FTYPE.
         felem_id: Stored verbatim as FELEM_ID. NOT validated against CFG_FELEM.
@@ -1166,7 +1164,7 @@ def add_expression_call_element_result(
         config_json: The configuration JSON (opaque).
         efcall_id: Stored as EFCALL_ID. NOT validated — the call need not exist.
         ftype_id: The ELEMENT's feature id, stored verbatim as BOM FTYPE_ID. < 0 =
-            INVALID_INPUT; 0 is accepted and is the G2 parent feature link (same as
+            INVALID_INPUT; 0 is accepted and is the parent feature link (same as
             add_expression_call's feature "PARENT"); -1 (any feature) is not addable
             here; NOT validated against CFG_FTYPE.
         felem_id: Stored verbatim as FELEM_ID. NOT validated against CFG_FELEM.
