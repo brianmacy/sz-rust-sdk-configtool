@@ -30,7 +30,7 @@
     "test": "node --test --experimental-strip-types test/*.test.ts"
   },
   "dependencies": {
-    "@trpc/server": "^11.32.2",
+    "@trpc/server": "^11.36.5",
     "superjson": "^2.2.7",
     "zod": "^4.6.7"
   },
@@ -38,7 +38,7 @@
     "sz-configtool": "4.4.0-3"
   },
   "devDependencies": {
-    "@trpc/client": "^11.32.2",
+    "@trpc/client": "^11.36.5",
     "@types/node": "^26.6.11",
     "sz-configtool": "file:..",
     "typescript": "^7.0.2"
