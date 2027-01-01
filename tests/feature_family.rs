@@ -22,9 +22,7 @@ fn set_family(
     feature: &str,
     family: &str,
 ) -> sz_configtool_lib::error::Result<String> {
-    let mut params = SetFeatureParams::new(feature);
-    params.family = Some(family);
-    set_feature(config, params)
+    set_feature(config, SetFeatureParams::new(feature).with_family(family))
 }
 
 #[test]
@@ -85,4 +83,27 @@ fn test_add_feature_with_and_without_family() {
         assert_eq!(added.get("FTYPE_FAMILY").and_then(Value::as_str), stored);
         assert_eq!(added.get("FTYPE_FAMILY").is_some(), stored.is_some());
     }
+}
+
+#[test]
+fn test_params_read_family_from_json() {
+    let add = json!({"feature": "MY_FEAT", "elementList": ["FULL_NAME"], "family": "group_a"});
+    let add = AddFeatureParams::try_from(&add).unwrap();
+    assert_eq!(add.family, Some("group_a"));
+    let set = json!({"feature": "EMAIL", "family": ""});
+    let set = SetFeatureParams::try_from(&set).unwrap();
+    assert_eq!(set.family, Some(""));
+}
+
+#[test]
+fn test_blank_family_clears_a_stored_value_that_is_not_a_string() {
+    let mut config: Value = serde_json::from_str(TEMPLATE).unwrap();
+    let ftypes = config["G2_CONFIG"]["CFG_FTYPE"].as_array_mut().unwrap();
+    let email = ftypes
+        .iter_mut()
+        .find(|r| r["FTYPE_CODE"] == "EMAIL")
+        .unwrap();
+    email["FTYPE_FAMILY"] = json!(5);
+    let config = set_family(&config.to_string(), "EMAIL", "").unwrap();
+    assert_eq!(row(&config, "EMAIL")["FTYPE_FAMILY"], Value::Null);
 }

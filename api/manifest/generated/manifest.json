@@ -2669,7 +2669,7 @@
         "INVALID_INPUT"
       ],
       "notes": "If no supplied value differs from the stored row (including when no update args are given) the call fails with INVALID_INPUT \"No changes detected\". The input config is never modified on error.",
-      "c_notes": "C typed export takes an updates JSON with keys candidates, anonymize, derived, history, matchkey (or matchKey), behavior, class, version, rtypeId (or RTYPE_ID), family; mistyped values are silently ignored.",
+      "c_notes": "C typed export takes an updates JSON with keys candidates, anonymize, derived, history, matchkey (or matchKey), behavior, class, version, rtypeId (or RTYPE_ID), family; mistyped values, null included, are silently ignored (send \"\" to clear family).",
       "status": "implemented",
       "requires_options": true
     },

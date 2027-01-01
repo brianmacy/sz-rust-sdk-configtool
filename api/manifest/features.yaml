@@ -254,7 +254,7 @@ functions:
     c_notes: >-
       C typed export takes an updates JSON with keys candidates, anonymize, derived,
       history, matchkey (or matchKey), behavior, class, version, rtypeId (or RTYPE_ID), family;
-      mistyped values are silently ignored.
+      mistyped values, null included, are silently ignored (send "" to clear family).
 
   - name: add_feature_comparison
     doc: Add a feature-element (CFG_FBOM) row with an optional explicit EXEC_ORDER.

@@ -1212,7 +1212,8 @@ save
                     "comparison": "",
                     "version": 2,
                     "rtypeId": 0,
-                    "id": 9003
+                    "id": 9003,
+                    "family": "contact"
                 }),
             )
             .unwrap(),
@@ -1223,6 +1224,7 @@ save
             .unwrap();
         assert_eq!(feat["FTYPE_ID"], 9003);
         assert_eq!(feat["VERSION"], 2);
+        assert_eq!(feat["FTYPE_FAMILY"], "CONTACT");
 
         let out = parsed(
             &run(
@@ -1237,7 +1239,8 @@ save
                     "behavior": "NAME",
                     "class": "NAME",
                     "version": 3,
-                    "rtypeId": 0
+                    "rtypeId": 0,
+                    "family": "contact"
                 }),
             )
             .unwrap(),
@@ -1248,6 +1251,7 @@ save
             .unwrap();
         assert_eq!(name["USED_FOR_CAND"], "No");
         assert_eq!(name["VERSION"], 3);
+        assert_eq!(name["FTYPE_FAMILY"], "CONTACT");
     }
 
     #[test]

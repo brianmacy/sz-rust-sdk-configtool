@@ -48,6 +48,12 @@ impl<'a> AddFeatureParams<'a> {
         self.id = Some(id);
         self
     }
+
+    /// Put the feature in a family; a blank code means no family.
+    pub fn with_family(mut self, family: &'a str) -> Self {
+        self.family = Some(family);
+        self
+    }
 }
 
 impl<'a> TryFrom<&'a Value> for AddFeatureParams<'a> {
@@ -116,6 +122,12 @@ impl<'a> SetFeatureParams<'a> {
             feature,
             ..Default::default()
         }
+    }
+
+    /// Put the feature in a family; a blank code means out of any family.
+    pub fn with_family(mut self, family: &'a str) -> Self {
+        self.family = Some(family);
+        self
     }
 }
 
@@ -1096,7 +1108,13 @@ pub fn set_feature(config_json: &str, params: SetFeatureParams) -> Result<String
 
     if let Some(val) = params.family {
         let family = normalize_family(val);
-        if ftype["FTYPE_FAMILY"].as_str().and_then(normalize_family) != family {
+        let unchanged = match &ftype["FTYPE_FAMILY"] {
+            Value::Null => family.is_none(),
+            stored => stored
+                .as_str()
+                .is_some_and(|code| normalize_family(code) == family),
+        };
+        if !unchanged {
             ftype["FTYPE_FAMILY"] = json!(family);
             changes_made = true;
         }

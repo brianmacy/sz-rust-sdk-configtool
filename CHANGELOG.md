@@ -16,7 +16,9 @@ and the Rust API is additive only within `4.x` (README, "Versioning").
   `family`, in the Rust API, the command processor, the C ABI JSON and every binding. The code is
   trimmed and uppercased. In `set_feature` a blank value takes the feature out of its family.
   `get_feature` and `list_features` show `family` only when it is set, and edits that do not name
-  it keep it, so configurations without families read and save as before.
+  it keep it, so configurations without families read and save as before. `AddFeatureParams` and
+  `SetFeatureParams` gained a public `family` field and a `with_family` builder: exhaustive struct
+  literals must add the field; builder / `..Default::default()` callers are unaffected.
 
 ### Security
 
