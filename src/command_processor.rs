@@ -314,6 +314,7 @@ fn execute_command(config: &str, cmd: &str, params: &Value) -> Result<String> {
                     version: params.get("version").and_then(|v| v.as_i64()),
                     rtype_id: params.get("rtypeId").and_then(|v| v.as_i64()),
                     id: params.get("id").and_then(|v| v.as_i64()),
+                    family: get_opt_str_param(params, "family"),
                 },
             )
         }
@@ -334,6 +335,7 @@ fn execute_command(config: &str, cmd: &str, params: &Value) -> Result<String> {
                     class: get_opt_str_param(params, "class"),
                     version: params.get("version").and_then(|v| v.as_i64()),
                     rtype_id: params.get("rtypeId").and_then(|v| v.as_i64()),
+                    family: get_opt_str_param(params, "family"),
                 },
             )
         }

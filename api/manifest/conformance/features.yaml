@@ -308,6 +308,29 @@ cases:
         expect:
           result: {anonymize: maybe}
 
+  - name: set_family_is_normalized_and_blank_clears_it
+    steps:
+      - fn: set_feature
+        args: {feature: EMAIL, family: " contact "}
+      - fn: get_feature
+        args: {feature: EMAIL}
+        expect:
+          result: {family: CONTACT}
+      - fn: set_feature
+        args: {feature: EMAIL, family: ""}
+      - fn: set_feature
+        args: {feature: EMAIL, family: ""}
+        expect: {error: INVALID_INPUT}
+
+  - name: add_with_family
+    steps:
+      - fn: add_feature
+        args: {feature: FAM_FEAT, element_list: [FULL_NAME], family: contact}
+      - fn: get_feature
+        args: {feature: FAM_FEAT}
+        expect:
+          result: {family: CONTACT}
+
   - name: set_without_updates_is_invalid_input
     fn: set_feature
     args: {feature: EMAIL}

@@ -4856,7 +4856,7 @@ pub extern "C" fn SzConfigTool_setDataSource(
 ///   - elementList: Array of element definitions (required)
 ///   - class, behavior, candidates, anonymize, derived, history, matchkey (optional)
 ///   - standardize, expression, comparison: Function codes (optional)
-///   - version, rtype_id (optional)
+///   - version, rtype_id, family (optional)
 #[unsafe(no_mangle)]
 pub extern "C" fn SzConfigTool_addFeature(
     config_json: *const c_char,
@@ -4990,6 +4990,7 @@ pub extern "C" fn SzConfigTool_addFeature(
                     rtype_id,
                     // #37: honour a caller-supplied FTYPE_ID from the feature JSON.
                     id: feature_config.get("id").and_then(|v| v.as_i64()),
+                    family: feature_config.get("family").and_then(|v| v.as_str()),
                 },
             ),
             -4,
@@ -5161,6 +5162,7 @@ pub extern "C" fn SzConfigTool_setFeature(
                 class,
                 version,
                 rtype_id,
+                family: updates_config.get("family").and_then(|v| v.as_str()),
             },
         ))
     })

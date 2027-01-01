@@ -8152,6 +8152,77 @@
     },
     {
       "group": "features",
+      "name": "set_family_is_normalized_and_blank_clears_it",
+      "steps": [
+        {
+          "fn": "set_feature",
+          "args": {
+            "feature": "EMAIL",
+            "family": " contact "
+          },
+          "expect": {}
+        },
+        {
+          "fn": "get_feature",
+          "args": {
+            "feature": "EMAIL"
+          },
+          "expect": {
+            "result": {
+              "family": "CONTACT"
+            }
+          }
+        },
+        {
+          "fn": "set_feature",
+          "args": {
+            "feature": "EMAIL",
+            "family": ""
+          },
+          "expect": {}
+        },
+        {
+          "fn": "set_feature",
+          "args": {
+            "feature": "EMAIL",
+            "family": ""
+          },
+          "expect": {
+            "error": "INVALID_INPUT"
+          }
+        }
+      ]
+    },
+    {
+      "group": "features",
+      "name": "add_with_family",
+      "steps": [
+        {
+          "fn": "add_feature",
+          "args": {
+            "feature": "FAM_FEAT",
+            "element_list": [
+              "FULL_NAME"
+            ],
+            "family": "contact"
+          },
+          "expect": {}
+        },
+        {
+          "fn": "get_feature",
+          "args": {
+            "feature": "FAM_FEAT"
+          },
+          "expect": {
+            "result": {
+              "family": "CONTACT"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "features",
       "name": "set_without_updates_is_invalid_input",
       "steps": [
         {

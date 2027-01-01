@@ -665,7 +665,7 @@ final class TypedDispatch {
 
     private static String[] addFeature(String config, Map<String, Object> in)
             throws SzConfigToolException {
-        if (!in.containsKey("class") && !in.containsKey("behavior") && !in.containsKey("candidates") && !in.containsKey("anonymize") && !in.containsKey("derived") && !in.containsKey("history") && !in.containsKey("matchkey") && !in.containsKey("standardize") && !in.containsKey("expression") && !in.containsKey("comparison") && !in.containsKey("version") && !in.containsKey("rtype_id") && !in.containsKey("id")) {
+        if (!in.containsKey("class") && !in.containsKey("behavior") && !in.containsKey("candidates") && !in.containsKey("anonymize") && !in.containsKey("derived") && !in.containsKey("history") && !in.containsKey("matchkey") && !in.containsKey("standardize") && !in.containsKey("expression") && !in.containsKey("comparison") && !in.containsKey("version") && !in.containsKey("rtype_id") && !in.containsKey("id") && !in.containsKey("family")) {
             return Conv.config(SzConfigTool.addFeature(config, Conv.str(in.get("feature")), Conv.json(in.get("element_list"))));
         }
         SzConfigTool.AddFeatureOptions o = new SzConfigTool.AddFeatureOptions();
@@ -707,6 +707,9 @@ final class TypedDispatch {
         }
         if (in.containsKey("id")) {
             o.id(Conv.lng(in.get("id")));
+        }
+        if (in.containsKey("family")) {
+            o.family(Conv.str(in.get("family")));
         }
         return Conv.config(SzConfigTool.addFeature(config, Conv.str(in.get("feature")), Conv.json(in.get("element_list")), o));
     }
@@ -755,6 +758,9 @@ final class TypedDispatch {
         }
         if (in.containsKey("rtype_id")) {
             o.rtypeId(Conv.lng(in.get("rtype_id")));
+        }
+        if (in.containsKey("family")) {
+            o.family(Conv.str(in.get("family")));
         }
         return Conv.config(SzConfigTool.setFeature(config, Conv.str(in.get("feature")), o));
     }

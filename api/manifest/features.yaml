@@ -125,6 +125,12 @@ functions:
         type: int
         optional: true
         semantics: Requested FTYPE_ID. Absent OR <= 0 means auto-allocate (max existing + 1, floor 1000). A taken id > 0 is ALREADY_EXISTS.
+      - name: family
+        type: str
+        optional: true
+        semantics: >-
+          FTYPE_FAMILY; free-form code, trimmed and uppercased. Absent or blank means no
+          family, and then no FTYPE_FAMILY key is written.
     returns: config
     errors: [JSON_PARSE, MISSING_SECTION, ALREADY_EXISTS, INVALID_INPUT, NOT_FOUND, INVALID_STRUCTURE]
     notes: >-
@@ -136,7 +142,7 @@ functions:
       C typed export SzConfigTool_addFeature takes the code positionally plus a feature
       JSON with keys elementList (or element_list), class, behavior, candidates,
       anonymize, derived, history, matchkey (or matchKey), standardize, expression,
-      comparison, version, rtype_id (or rtypeId), id; non-string/non-int values are
+      comparison, version, rtype_id (or rtypeId), id, family; non-string/non-int values are
       silently ignored. NON-STANDARD return codes: -3 for invalid feature JSON or a
       missing elementList, -4 C-string failure, -5 for EVERY library error (not -2).
 
@@ -176,7 +182,7 @@ functions:
       {element, expressed, compared, derived, display} sorted by EXEC_ORDER,
       display = "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are
       "" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT
-      in the result. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
+      in the result. `family` is present only when the feature has one. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
 
   - name: list_features
     doc: List all features as display summaries, sorted by FTYPE_ID.
@@ -188,7 +194,7 @@ functions:
     notes: Array of the same objects get_feature returns.
 
   - name: set_feature
-    doc: Update a feature's flags, behavior, class, version or RTYPE_ID.
+    doc: Update a feature's flags, behavior, class, version, RTYPE_ID or family.
     rust: features::set_feature
     rust_params_struct: features::SetFeatureParams
     requires_options: true
@@ -233,6 +239,12 @@ functions:
         type: int
         optional: true
         semantics: Stored verbatim in RTYPE_ID; not validated.
+      - name: family
+        type: str
+        optional: true
+        semantics: >-
+          FTYPE_FAMILY; free-form code, trimmed and uppercased. A blank value takes the
+          feature out of its family (stored as null).
     returns: config
     errors: [JSON_PARSE, MISSING_SECTION, NOT_FOUND, INVALID_INPUT]
     notes: >-
@@ -241,7 +253,7 @@ functions:
       config is never modified on error.
     c_notes: >-
       C typed export takes an updates JSON with keys candidates, anonymize, derived,
-      history, matchkey (or matchKey), behavior, class, version, rtypeId (or RTYPE_ID);
+      history, matchkey (or matchKey), behavior, class, version, rtypeId (or RTYPE_ID), family;
       mistyped values are silently ignored.
 
   - name: add_feature_comparison

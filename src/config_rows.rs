@@ -13,7 +13,8 @@
 //! rows must never be written.
 //!
 //! The key set of each struct is exactly the authoritative Senzing v4 column set
-//! for that section (from `config/engine/*.data`) — no more, no less.
+//! for that section (from `config/engine/*.data`) — no more, no less. The one optional
+//! column, `CFG_FTYPE.FTYPE_FAMILY`, is written only when it has a value.
 
 use serde::Serialize;
 
@@ -48,6 +49,9 @@ pub(crate) struct FtypeRow {
     pub(crate) version: i64,
     #[serde(rename = "RTYPE_ID")]
     pub(crate) rtype_id: i64,
+    /// Optional column: written only when the feature has a family, since a missing key means none.
+    #[serde(rename = "FTYPE_FAMILY", skip_serializing_if = "Option::is_none")]
+    pub(crate) ftype_family: Option<String>,
 }
 
 /// Complete CFG_FELEM row (feature element).
