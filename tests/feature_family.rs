@@ -107,3 +107,11 @@ fn test_blank_family_clears_a_stored_value_that_is_not_a_string() {
     let config = set_family(&config.to_string(), "EMAIL", "").unwrap();
     assert_eq!(row(&config, "EMAIL")["FTYPE_FAMILY"], Value::Null);
 }
+
+#[test]
+fn test_add_params_builder_sets_the_family() {
+    let elements = json!(["FULL_NAME"]);
+    let params = AddFeatureParams::new("MY_FEAT", &elements).with_family("group_a");
+    let config = add_feature(TEMPLATE, params).unwrap();
+    assert_eq!(row(&config, "MY_FEAT")["FTYPE_FAMILY"], "GROUP_A");
+}
