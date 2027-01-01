@@ -360,6 +360,7 @@ pub fn get_data_source_interest(config_json: &str, code: &str) -> Result<Vec<Val
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::error::SzErrorKind;
 
     const DSRC_KEYS: [&str; 4] = ["DSRC_ID", "DSRC_CODE", "DSRC_DESC", "RETENTION_LEVEL"];
 
@@ -500,6 +501,6 @@ mod tests {
     #[test]
     fn test_get_data_source_interest_without_rows_is_not_found() {
         let err = get_data_source_interest(INTERESTS, "PLAIN").unwrap_err();
-        assert!(matches!(err, SzConfigError::NotFound(_)), "{err:?}");
+        assert_eq!(err.kind(), SzErrorKind::NotFound);
     }
 }

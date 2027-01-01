@@ -120,6 +120,7 @@ pub fn get_relationship_type(config_json: &str, relationship_type: &str) -> Resu
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::error::SzErrorKind;
 
     const CONFIG: &str = r#"{"G2_CONFIG": {
         "CFG_RCLASS": [
@@ -155,12 +156,12 @@ mod tests {
     fn errors_name_the_cause() {
         for key in ["99", "NOPE"] {
             let err = get_relationship_type(CONFIG, key).unwrap_err();
-            assert!(matches!(err, SzConfigError::NotFound(_)), "{key}: {err}");
+            assert_eq!(err.kind(), SzErrorKind::NotFound);
         }
         let empty = r#"{"G2_CONFIG": {}}"#;
         let err = list_relationship_classes(empty).unwrap_err();
-        assert!(matches!(err, SzConfigError::MissingSection(_)), "{err}");
+        assert_eq!(err.kind(), SzErrorKind::MissingSection);
         let err = list_relationship_types("not json").unwrap_err();
-        assert!(matches!(err, SzConfigError::JsonParse(_)), "{err}");
+        assert_eq!(err.kind(), SzErrorKind::JsonParse);
     }
 }
