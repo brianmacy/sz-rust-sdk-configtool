@@ -301,14 +301,15 @@ config = tool.set_standardize_function(
 
 ## Available FFI Functions
 
-The C library exports 124 functions. See [`ffi/include/libSzConfigTool.h`](../ffi/include/libSzConfigTool.h) for complete declarations.
+The C library exports 130 functions. See [`ffi/include/libSzConfigTool.h`](../ffi/include/libSzConfigTool.h) for complete declarations.
 
 ### Function Categories
 
 | Category | Exports |
 |---|---|
 | Infrastructure (`free`, last-error accessors, versions, `invoke`) | 9 |
-| Data sources | 5 |
+| Data sources, data source interests | 7 |
+| Relationship classes and types | 4 |
 | Attributes | 5 |
 | Elements | 7 |
 | Features | 6 |
@@ -317,7 +318,7 @@ The C library exports 124 functions. See [`ffi/include/libSzConfigTool.h`](../ff
 | Functions (standardize 7, expression 7, comparison 7, distinct 6) | 27 |
 | Calls (standardize 5, expression 6, comparison 6, distinct 6) | 23 |
 | Config sections 7, rules 5, fragments 5, generic plans 3, system parameters 2, versioning 4, settings 1, export 1, validation 1 | 29 |
-| **Total** | **124** |
+| **Total** | **130** |
 
 ## Best Practices
 

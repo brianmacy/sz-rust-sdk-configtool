@@ -315,6 +315,48 @@ pub fn set_data_source(config_json: &str, params: SetDataSourceParams) -> Result
     Ok(config.to_string())
 }
 
+/// List all data source interests (stored CFG_DSRC_INTEREST rows) in config order
+///
+/// A row flags entities within `MAX_DEGREE` of the root that hold a record from
+/// the data source `DSRC_ID`, under the name `INTEREST_FLAG`.
+///
+/// # Errors
+/// - `JsonParse` if config_json is invalid
+/// - `MissingSection` if CFG_DSRC_INTEREST section doesn't exist
+pub fn list_data_source_interests(config_json: &str) -> Result<Vec<Value>> {
+    let config: Value =
+        serde_json::from_str(config_json).map_err(|e| SzConfigError::JsonParse(e.to_string()))?;
+    config["G2_CONFIG"]["CFG_DSRC_INTEREST"]
+        .as_array()
+        .cloned()
+        .ok_or_else(|| SzConfigError::MissingSection("CFG_DSRC_INTEREST".to_string()))
+}
+
+/// Get the interests of one data source (its stored CFG_DSRC_INTEREST rows)
+///
+/// A data source may have several rows, one per degree and flag.
+///
+/// # Arguments
+/// * `config_json` - JSON configuration string
+/// * `code` - Data source code (case-insensitive)
+///
+/// # Errors
+/// - `JsonParse` if config_json is invalid
+/// - `MissingSection` if CFG_DSRC or CFG_DSRC_INTEREST section doesn't exist
+/// - `NotFound` if the data source doesn't exist or has no interest rows
+pub fn get_data_source_interest(config_json: &str, code: &str) -> Result<Vec<Value>> {
+    let dsrc_id = get_data_source(config_json, code)?["DSRC_ID"].as_i64();
+    let mut rows = list_data_source_interests(config_json)?;
+    rows.retain(|row| dsrc_id.is_some() && row["DSRC_ID"].as_i64() == dsrc_id);
+    if rows.is_empty() {
+        return Err(SzConfigError::NotFound(format!(
+            "Data source interest not found: {}",
+            code.to_uppercase()
+        )));
+    }
+    Ok(rows)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

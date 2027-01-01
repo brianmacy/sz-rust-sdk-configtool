@@ -1854,6 +1854,48 @@ def set_data_source(
             may also raise INVALID_INPUT (bad arguments) or INTERNAL.
     """
 
+def list_data_source_interests(
+    config_json: str,
+) -> str:
+    """List all raw CFG_DSRC_INTEREST rows in config order.
+
+    Args:
+        config_json: The configuration JSON (opaque).
+
+    Returns:
+        The result as a JSON string.
+
+    Raises:
+        SzConfigToolError: reason codes JSON_PARSE, MISSING_SECTION; any call may also
+            raise INVALID_INPUT (bad arguments) or INTERNAL.
+
+    Notes:
+        Rows carry DSRC_ID, MAX_DEGREE and INTEREST_FLAG. The template has the section
+        with no rows, so it yields [].
+    """
+
+def get_data_source_interest(
+    config_json: str,
+    code: str,
+) -> str:
+    """Get the raw CFG_DSRC_INTEREST rows of one data source.
+
+    Args:
+        config_json: The configuration JSON (opaque).
+        code: Data source code, uppercased before lookup.
+
+    Returns:
+        The result as a JSON string.
+
+    Raises:
+        SzConfigToolError: reason codes JSON_PARSE, MISSING_SECTION, NOT_FOUND; any call
+            may also raise INVALID_INPUT (bad arguments) or INTERNAL.
+
+    Notes:
+        Result is an ARRAY: a data source may have several rows, one per degree and
+        flag. NOT_FOUND when the data source does not exist or has no rows.
+    """
+
 def add_element(
     config_json: str,
     code: str,
@@ -4015,6 +4057,76 @@ def set_generic_plan_result(
         replaced (other keys kept), was_created false. New code: a row with GPLAN_ID =
         max + 1 is appended, was_created true; an absent CFG_GPLAN section is
         MISSING_SECTION on this create path.
+    """
+
+def list_relationship_classes(
+    config_json: str,
+) -> str:
+    """List all raw CFG_RCLASS rows sorted by RCLASS_ID.
+
+    Args:
+        config_json: The configuration JSON (opaque).
+
+    Returns:
+        The result as a JSON string.
+
+    Raises:
+        SzConfigToolError: reason codes JSON_PARSE, MISSING_SECTION; any call may also
+            raise INVALID_INPUT (bad arguments) or INTERNAL.
+    """
+
+def get_relationship_class(
+    config_json: str,
+    relationship_class: str,
+) -> str:
+    """Get one raw CFG_RCLASS row by id or code.
+
+    Args:
+        config_json: The configuration JSON (opaque).
+        relationship_class: Integer string (after trim) = RCLASS_ID; otherwise a code,
+            trimmed and uppercased.
+
+    Returns:
+        The result as a JSON string.
+
+    Raises:
+        SzConfigToolError: reason codes JSON_PARSE, MISSING_SECTION, NOT_FOUND; any call
+            may also raise INVALID_INPUT (bad arguments) or INTERNAL.
+    """
+
+def list_relationship_types(
+    config_json: str,
+) -> str:
+    """List all raw CFG_RTYPE rows sorted by RTYPE_ID.
+
+    Args:
+        config_json: The configuration JSON (opaque).
+
+    Returns:
+        The result as a JSON string.
+
+    Raises:
+        SzConfigToolError: reason codes JSON_PARSE, MISSING_SECTION; any call may also
+            raise INVALID_INPUT (bad arguments) or INTERNAL.
+    """
+
+def get_relationship_type(
+    config_json: str,
+    relationship_type: str,
+) -> str:
+    """Get one raw CFG_RTYPE row by id or code.
+
+    Args:
+        config_json: The configuration JSON (opaque).
+        relationship_type: Integer string (after trim) = RTYPE_ID; otherwise a code,
+            trimmed and uppercased.
+
+    Returns:
+        The result as a JSON string.
+
+    Raises:
+        SzConfigToolError: reason codes JSON_PARSE, MISSING_SECTION, NOT_FOUND; any call
+            may also raise INVALID_INPUT (bad arguments) or INTERNAL.
     """
 
 def add_rule(

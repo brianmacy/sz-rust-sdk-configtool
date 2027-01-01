@@ -63,6 +63,8 @@ final class TypedDispatch {
             case "get_data_source" -> getDataSource(config, in);
             case "list_data_sources" -> listDataSources(config, in);
             case "set_data_source" -> setDataSource(config, in);
+            case "list_data_source_interests" -> listDataSourceInterests(config, in);
+            case "get_data_source_interest" -> getDataSourceInterest(config, in);
             case "add_element" -> addElement(config, in);
             case "delete_element" -> deleteElement(config, in);
             case "get_element" -> getElement(config, in);
@@ -117,6 +119,10 @@ final class TypedDispatch {
             case "delete_generic_plan" -> deleteGenericPlan(config, in);
             case "list_generic_plans" -> listGenericPlans(config, in);
             case "set_generic_plan" -> setGenericPlan(config, in);
+            case "list_relationship_classes" -> listRelationshipClasses(config, in);
+            case "get_relationship_class" -> getRelationshipClass(config, in);
+            case "list_relationship_types" -> listRelationshipTypes(config, in);
+            case "get_relationship_type" -> getRelationshipType(config, in);
             case "add_rule" -> addRule(config, in);
             case "delete_rule" -> deleteRule(config, in);
             case "get_rule" -> getRule(config, in);
@@ -564,6 +570,16 @@ final class TypedDispatch {
             o.retentionLevel(Conv.str(in.get("retention_level")));
         }
         return Conv.config(SzConfigTool.setDataSource(config, Conv.str(in.get("code")), o));
+    }
+
+    private static String[] listDataSourceInterests(String config, Map<String, Object> in)
+            throws SzConfigToolException {
+        return Conv.json(SzConfigTool.listDataSourceInterests(config));
+    }
+
+    private static String[] getDataSourceInterest(String config, Map<String, Object> in)
+            throws SzConfigToolException {
+        return Conv.json(SzConfigTool.getDataSourceInterest(config, Conv.str(in.get("code"))));
     }
 
     private static String[] addElement(String config, Map<String, Object> in)
@@ -1153,6 +1169,26 @@ final class TypedDispatch {
                 var r = SzConfigTool.setGenericPlanResult(config, Conv.str(in.get("gplan_code")), Conv.str(in.get("gplan_desc")));
                 return Conv.record(new String[] {"plan_id", "was_created"}, r.planId(), r.wasCreated());
             });
+    }
+
+    private static String[] listRelationshipClasses(String config, Map<String, Object> in)
+            throws SzConfigToolException {
+        return Conv.json(SzConfigTool.listRelationshipClasses(config));
+    }
+
+    private static String[] getRelationshipClass(String config, Map<String, Object> in)
+            throws SzConfigToolException {
+        return Conv.json(SzConfigTool.getRelationshipClass(config, Conv.str(in.get("relationship_class"))));
+    }
+
+    private static String[] listRelationshipTypes(String config, Map<String, Object> in)
+            throws SzConfigToolException {
+        return Conv.json(SzConfigTool.listRelationshipTypes(config));
+    }
+
+    private static String[] getRelationshipType(String config, Map<String, Object> in)
+            throws SzConfigToolException {
+        return Conv.json(SzConfigTool.getRelationshipType(config, Conv.str(in.get("relationship_type"))));
     }
 
     private static String[] addRule(String config, Map<String, Object> in)

@@ -9,7 +9,7 @@ Pure Rust library for manipulating Senzing configuration JSON documents.
 
 ## Overview
 
-`sz_configtool_lib` provides 169 public functions across 31 modules (126 configuration functions in the binding manifest) for programmatic manipulation of Senzing configuration documents (g2config.json). The library contains only pure business logic with no display formatting, making it ideal for automation scripts, migration tools, and external integrations.
+`sz_configtool_lib` provides 175 public functions across 32 modules (132 configuration functions in the binding manifest) for programmatic manipulation of Senzing configuration documents (g2config.json). The library contains only pure business logic with no display formatting, making it ideal for automation scripts, migration tools, and external integrations.
 
 ### ⚠️ Important Note on Usage
 
@@ -229,9 +229,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ## Module Organization
 
 Counts are public free functions (`pub fn`) per module; the crate has
-169 in 31 public modules (23 top-level, 4 under `calls`, 4 under
+175 in 32 public modules (24 top-level, 4 under `calls`, 4 under
 `functions`). The binding manifest (`api/manifest/`) covers the configuration
-functions among them: 126 functions in 24 groups.
+functions among them: 132 functions in 25 groups.
 
 ### Core Infrastructure
 
@@ -242,7 +242,8 @@ functions among them: 126 functions in 24 groups.
 
 ### Core Entities
 
-- **`datasources`** (5) - Data sources (CFG_DSRC)
+- **`datasources`** (7) - Data sources (CFG_DSRC) and data source interests (CFG_DSRC_INTEREST)
+- **`relationships`** (4) - Relationship classes and types (CFG_RCLASS, CFG_RTYPE), read-only
 - **`attributes`** (5) - Attributes (CFG_ATTR)
 - **`features`** (16) - Features (CFG_FTYPE, CFG_FBOM) with elements, comparisons, distinct calls
 - **`elements`** (10) - Elements (CFG_FELEM)
@@ -657,7 +658,7 @@ target/release/SzConfigTool.dll        # Windows shared (+ SzConfigTool.dll.lib 
 target/release/libSzConfigTool.a       # static archive (Linux/macOS)
 ```
 
-Only `SzConfigTool_*` symbols are exported (124 functions). The header is
+Only `SzConfigTool_*` symbols are exported (130 functions). The header is
 [`ffi/include/libSzConfigTool.h`](ffi/include/libSzConfigTool.h); define
 `SZCONFIGTOOL_STATIC` before including it when linking the static archive.
 

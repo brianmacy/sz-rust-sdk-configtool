@@ -347,6 +347,14 @@ inline const std::map<std::string, TypedCall>& TypedFunctions() {
         }
         return Outcome::FromConfig(szconfigtool::SetDataSource(config, args.Str("code"), options));
     }},
+    {"list_data_source_interests", [](const std::string& config, const TestArgs& args) -> Outcome {
+        args.CheckKnown({});
+        return Outcome::FromJson(szconfigtool::ListDataSourceInterests(config));
+    }},
+    {"get_data_source_interest", [](const std::string& config, const TestArgs& args) -> Outcome {
+        args.CheckKnown({"code"});
+        return Outcome::FromJson(szconfigtool::GetDataSourceInterest(config, args.Str("code")));
+    }},
     {"add_element", [](const std::string& config, const TestArgs& args) -> Outcome {
         args.CheckKnown({"code", "description", "data_type", "id"});
         szconfigtool::AddElementOptions options;
@@ -836,6 +844,22 @@ inline const std::map<std::string, TypedCall>& TypedFunctions() {
                 const auto sz_r = szconfigtool::SetGenericPlanResult(config, args.Str("gplan_code"), args.Str("gplan_desc"));
                 return Outcome::RecordJson({{"plan_id", sz_r.plan_id}, {"was_created", sz_r.was_created}});
             });
+    }},
+    {"list_relationship_classes", [](const std::string& config, const TestArgs& args) -> Outcome {
+        args.CheckKnown({});
+        return Outcome::FromJson(szconfigtool::ListRelationshipClasses(config));
+    }},
+    {"get_relationship_class", [](const std::string& config, const TestArgs& args) -> Outcome {
+        args.CheckKnown({"relationship_class"});
+        return Outcome::FromJson(szconfigtool::GetRelationshipClass(config, args.Str("relationship_class")));
+    }},
+    {"list_relationship_types", [](const std::string& config, const TestArgs& args) -> Outcome {
+        args.CheckKnown({});
+        return Outcome::FromJson(szconfigtool::ListRelationshipTypes(config));
+    }},
+    {"get_relationship_type", [](const std::string& config, const TestArgs& args) -> Outcome {
+        args.CheckKnown({"relationship_type"});
+        return Outcome::FromJson(szconfigtool::GetRelationshipType(config, args.Str("relationship_type")));
     }},
     {"add_rule", [](const std::string& config, const TestArgs& args) -> Outcome {
         args.CheckKnown({"id", "rule_config"});

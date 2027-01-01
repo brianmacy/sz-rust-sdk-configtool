@@ -641,6 +641,23 @@ SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_deleteFragment(const ch
 SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_getDataSource(const char *config_json, const char *code);
 SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_setDataSource(const char *config_json, const char *code, const char *updates_json);
 
+/* ============================================================================
+ * Relationship classes and types, data source interests (raw rows)
+ * ============================================================================ */
+
+/* List all relationship classes (raw CFG_RCLASS rows, sorted by RCLASS_ID). */
+SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_listRelationshipClasses(const char *config_json);
+/* Get one relationship class (raw CFG_RCLASS row) by RCLASS_ID or code. */
+SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_getRelationshipClass(const char *config_json, const char *relationship_class);
+/* List all relationship types (raw CFG_RTYPE rows, sorted by RTYPE_ID). */
+SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_listRelationshipTypes(const char *config_json);
+/* Get one relationship type (raw CFG_RTYPE row) by RTYPE_ID or code. */
+SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_getRelationshipType(const char *config_json, const char *relationship_type);
+/* List all data source interests (raw CFG_DSRC_INTEREST rows, config order). */
+SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_listDataSourceInterests(const char *config_json);
+/* Get the raw CFG_DSRC_INTEREST rows (a JSON array) of one data source. */
+SZCONFIGTOOL_API struct SzConfigTool_result SzConfigTool_getDataSourceInterest(const char *config_json, const char *code);
+
 
 /* ============================================================================
  * Feature & Element Operations (Batch 9)

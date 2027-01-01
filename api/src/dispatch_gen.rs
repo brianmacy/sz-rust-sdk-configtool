@@ -58,6 +58,8 @@ pub const FUNCTION_NAMES: &[&str] = &[
     "get_data_source",
     "list_data_sources",
     "set_data_source",
+    "list_data_source_interests",
+    "get_data_source_interest",
     "add_element",
     "delete_element",
     "get_element",
@@ -112,6 +114,10 @@ pub const FUNCTION_NAMES: &[&str] = &[
     "delete_generic_plan",
     "list_generic_plans",
     "set_generic_plan",
+    "list_relationship_classes",
+    "get_relationship_class",
+    "list_relationship_types",
+    "get_relationship_type",
     "add_rule",
     "delete_rule",
     "get_rule",
@@ -189,6 +195,8 @@ pub(crate) fn lookup(name: &str) -> Option<Handler> {
         "get_data_source" => Some(call_get_data_source),
         "list_data_sources" => Some(call_list_data_sources),
         "set_data_source" => Some(call_set_data_source),
+        "list_data_source_interests" => Some(call_list_data_source_interests),
+        "get_data_source_interest" => Some(call_get_data_source_interest),
         "add_element" => Some(call_add_element),
         "delete_element" => Some(call_delete_element),
         "get_element" => Some(call_get_element),
@@ -243,6 +251,10 @@ pub(crate) fn lookup(name: &str) -> Option<Handler> {
         "delete_generic_plan" => Some(call_delete_generic_plan),
         "list_generic_plans" => Some(call_list_generic_plans),
         "set_generic_plan" => Some(call_set_generic_plan),
+        "list_relationship_classes" => Some(call_list_relationship_classes),
+        "get_relationship_class" => Some(call_get_relationship_class),
+        "list_relationship_types" => Some(call_list_relationship_types),
+        "get_relationship_type" => Some(call_get_relationship_type),
         "add_rule" => Some(call_add_rule),
         "delete_rule" => Some(call_delete_rule),
         "get_rule" => Some(call_get_rule),
@@ -771,6 +783,23 @@ fn call_set_data_source(config: &str, args: &Args<'_>) -> Result<Output, ApiErro
         },
     )?;
     Ok(Output::Config(result))
+}
+
+fn call_list_data_source_interests(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
+    args.check_known(&[])?;
+    let result = sz_configtool_lib::datasources::list_data_source_interests(
+        config,
+    )?;
+    crate::output::json(result)
+}
+
+fn call_get_data_source_interest(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
+    args.check_known(&["code"])?;
+    let result = sz_configtool_lib::datasources::get_data_source_interest(
+        config,
+        args.req_str("code")?,
+    )?;
+    crate::output::json(result)
 }
 
 fn call_add_element(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
@@ -1383,6 +1412,40 @@ fn call_set_generic_plan(config: &str, args: &Args<'_>) -> Result<Output, ApiErr
     )?;
     let (config, t0, t1) = result;
     crate::output::config_and_json(config, serde_json::json!({ "plan_id": t0, "was_created": t1 }))
+}
+
+fn call_list_relationship_classes(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
+    args.check_known(&[])?;
+    let result = sz_configtool_lib::relationships::list_relationship_classes(
+        config,
+    )?;
+    crate::output::json(result)
+}
+
+fn call_get_relationship_class(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
+    args.check_known(&["relationship_class"])?;
+    let result = sz_configtool_lib::relationships::get_relationship_class(
+        config,
+        args.req_str("relationship_class")?,
+    )?;
+    crate::output::json(result)
+}
+
+fn call_list_relationship_types(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
+    args.check_known(&[])?;
+    let result = sz_configtool_lib::relationships::list_relationship_types(
+        config,
+    )?;
+    crate::output::json(result)
+}
+
+fn call_get_relationship_type(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
+    args.check_known(&["relationship_type"])?;
+    let result = sz_configtool_lib::relationships::get_relationship_type(
+        config,
+        args.req_str("relationship_type")?,
+    )?;
+    crate::output::json(result)
 }
 
 fn call_add_rule(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {

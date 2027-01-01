@@ -7038,6 +7038,110 @@ macro_rules! ffi_required_str {
     }};
 }
 
+/// List all relationship classes (raw CFG_RCLASS rows, sorted by RCLASS_ID).
+///
+/// # Safety
+/// Every argument must be a valid null-terminated C string.
+#[unsafe(no_mangle)]
+pub extern "C" fn SzConfigTool_listRelationshipClasses(
+    config_json: *const c_char,
+) -> SzConfigTool_result {
+    ffi_guard("SzConfigTool_listRelationshipClasses", || {
+        let config = ffi_required_str!(config_json, "config_json");
+        lib_json(sz_configtool_lib::relationships::list_relationship_classes(
+            config,
+        ))
+    })
+}
+
+/// Get one relationship class (raw CFG_RCLASS row) by RCLASS_ID or code.
+///
+/// # Safety
+/// Every argument must be a valid null-terminated C string.
+#[unsafe(no_mangle)]
+pub extern "C" fn SzConfigTool_getRelationshipClass(
+    config_json: *const c_char,
+    relationship_class: *const c_char,
+) -> SzConfigTool_result {
+    ffi_guard("SzConfigTool_getRelationshipClass", || {
+        let config = ffi_required_str!(config_json, "config_json");
+        let relationship_class = ffi_required_str!(relationship_class, "relationship_class");
+        lib_json(sz_configtool_lib::relationships::get_relationship_class(
+            config,
+            relationship_class,
+        ))
+    })
+}
+
+/// List all relationship types (raw CFG_RTYPE rows, sorted by RTYPE_ID).
+///
+/// # Safety
+/// Every argument must be a valid null-terminated C string.
+#[unsafe(no_mangle)]
+pub extern "C" fn SzConfigTool_listRelationshipTypes(
+    config_json: *const c_char,
+) -> SzConfigTool_result {
+    ffi_guard("SzConfigTool_listRelationshipTypes", || {
+        let config = ffi_required_str!(config_json, "config_json");
+        lib_json(sz_configtool_lib::relationships::list_relationship_types(
+            config,
+        ))
+    })
+}
+
+/// Get one relationship type (raw CFG_RTYPE row) by RTYPE_ID or code.
+///
+/// # Safety
+/// Every argument must be a valid null-terminated C string.
+#[unsafe(no_mangle)]
+pub extern "C" fn SzConfigTool_getRelationshipType(
+    config_json: *const c_char,
+    relationship_type: *const c_char,
+) -> SzConfigTool_result {
+    ffi_guard("SzConfigTool_getRelationshipType", || {
+        let config = ffi_required_str!(config_json, "config_json");
+        let relationship_type = ffi_required_str!(relationship_type, "relationship_type");
+        lib_json(sz_configtool_lib::relationships::get_relationship_type(
+            config,
+            relationship_type,
+        ))
+    })
+}
+
+/// List all data source interests (raw CFG_DSRC_INTEREST rows, config order).
+///
+/// # Safety
+/// Every argument must be a valid null-terminated C string.
+#[unsafe(no_mangle)]
+pub extern "C" fn SzConfigTool_listDataSourceInterests(
+    config_json: *const c_char,
+) -> SzConfigTool_result {
+    ffi_guard("SzConfigTool_listDataSourceInterests", || {
+        let config = ffi_required_str!(config_json, "config_json");
+        lib_json(sz_configtool_lib::datasources::list_data_source_interests(
+            config,
+        ))
+    })
+}
+
+/// Get the raw CFG_DSRC_INTEREST rows (a JSON array) of one data source.
+///
+/// # Safety
+/// Every argument must be a valid null-terminated C string.
+#[unsafe(no_mangle)]
+pub extern "C" fn SzConfigTool_getDataSourceInterest(
+    config_json: *const c_char,
+    code: *const c_char,
+) -> SzConfigTool_result {
+    ffi_guard("SzConfigTool_getDataSourceInterest", || {
+        let config = ffi_required_str!(config_json, "config_json");
+        let code = ffi_required_str!(code, "code");
+        lib_json(sz_configtool_lib::datasources::get_data_source_interest(
+            config, code,
+        ))
+    })
+}
+
 /// Add an element to a feature (append a CFG_FBOM row).
 ///
 /// `options_json` may be null; when present it is a JSON object that may carry

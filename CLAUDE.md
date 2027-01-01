@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## Project Overview
 
-This is a pure Rust library for manipulating Senzing configuration JSON documents (g2config.json). It provides 169 public functions across 31 modules (126 configuration functions in the binding manifest, 24 groups) for programmatic configuration management without any display logic or CLI dependencies.
+This is a pure Rust library for manipulating Senzing configuration JSON documents (g2config.json). It provides 175 public functions across 32 modules (132 configuration functions in the binding manifest, 25 groups) for programmatic configuration management without any display logic or CLI dependencies.
 
 ### ⚠️ Important Context
 
@@ -23,7 +23,7 @@ This library provides the programmatic interface ("how") - proper usage requires
 - **No SDK Dependencies**: Does not depend on sz-rust-sdk for core operations
 - **Minimal Dependencies**: Only serde, serde_json, and anyhow (the root library;
   binding crates add pyo3 / jni / napi only in their own workspace members)
-- **C FFI Support**: A separate workspace crate (`ffi/`, package `sz-configtool-ffi`) exports 124 C-compatible `SzConfigTool_*` functions as libSzConfigTool; the root crate itself has no C symbols
+- **C FFI Support**: A separate workspace crate (`ffi/`, package `sz-configtool-ffi`) exports 130 C-compatible `SzConfigTool_*` functions as libSzConfigTool; the root crate itself has no C symbols
 
 ## Architecture
 
@@ -69,7 +69,8 @@ This library provides the programmatic interface ("how") - proper usage requires
   deterministic order, not the raw rows. Raw rows: `get_config_section("CFG_...")`
   (section name is case-sensitive), or a raw/resolved pair
   (`list_behavior_overrides` raw vs `list_behavior_overrides_resolved`).
-  `list_feature_comparisons` and `list_feature_classes` also return raw rows.
+  `list_feature_comparisons`, `list_feature_classes`, `list_relationship_classes`,
+  `list_relationship_types` and `list_data_source_interests` also return raw rows.
 - Known limitation: `list_expression_calls`, `list_comparison_calls` and
   `list_distinct_calls` give `elementList` as bare element codes (ordered by
   BOM `EXEC_ORDER`), omitting stored BOM columns (`FTYPE_ID`, `EXEC_ORDER`,
@@ -85,7 +86,7 @@ This library provides the programmatic interface ("how") - proper usage requires
   workspace member, so plain `cargo test` covers only it)
 - `ffi/` — `sz-configtool-ffi`, the C ABI (`[lib] name = "SzConfigTool"`,
   crate-type `cdylib` + `staticlib`):
-  - `ffi/src/lib.rs` — the 124 `extern "C"` exports
+  - `ffi/src/lib.rs` — the 130 `extern "C"` exports
   - `ffi/include/libSzConfigTool.h` — the C header
   - `ffi/tests/header_sync.rs` — header vs export drift check
   - `ffi/tests/c_abi.rs` — builds and runs `ffi/tests/c/test_basic.c` and
@@ -123,13 +124,14 @@ src/
 ├── error.rs            # SzConfigError types
 ├── helpers.rs          # Core utilities (ID generation, array operations)
 ├── attributes.rs       # CFG_ATTR operations (5 functions)
-├── datasources.rs      # CFG_DSRC operations (5 functions)
+├── datasources.rs      # CFG_DSRC, CFG_DSRC_INTEREST operations (7 functions)
 ├── elements.rs         # CFG_FELEM operations (10 functions)
 ├── features.rs         # Feature operations (16 functions)
 ├── thresholds.rs       # Threshold operations (12 functions)
 ├── config_sections.rs  # G2_CONFIG section operations
 ├── fragments.rs        # CFG_ERFRAG operations
 ├── generic_plans.rs    # CFG_GPLAN operations
+├── relationships.rs    # CFG_RCLASS, CFG_RTYPE reads (4 functions)
 ├── rules.rs            # CFG_ERRULE operations
 ├── search_profiles.rs  # CFG_SPROFILE operations (4 functions; INGEST/SEARCH delete-protected)
 ├── system_params.rs    # System parameters

@@ -2705,6 +2705,44 @@ public final class SzConfigTool {
         return Invoker.config("set_data_source", configJson, wire);
     }
 
+    /**
+     * List all raw CFG_DSRC_INTEREST rows in config order.
+     *
+     * <p>Notes:
+     * Rows carry DSRC_ID, MAX_DEGREE and INTEREST_FLAG. The template has the section with no
+     * rows, so it yields [].
+     *
+     * <p>Wire name: {@code list_data_source_interests}; group: {@code datasources}.
+     *
+     * @param configJson the configuration JSON document (opaque; never parsed here)
+     * @return the result as JSON text
+     * @throws SzConfigToolException library reason codes: JSON_PARSE, MISSING_SECTION; plus the universal INVALID_INPUT / MISSING_FIELD / INTERNAL wire errors
+     */
+    public static String listDataSourceInterests(String configJson) throws SzConfigToolException {
+        Args wire = new Args();
+        return Invoker.json("list_data_source_interests", configJson, wire);
+    }
+
+    /**
+     * Get the raw CFG_DSRC_INTEREST rows of one data source.
+     *
+     * <p>Notes:
+     * Result is an ARRAY: a data source may have several rows, one per degree and flag.
+     * NOT_FOUND when the data source does not exist or has no rows.
+     *
+     * <p>Wire name: {@code get_data_source_interest}; group: {@code datasources}.
+     *
+     * @param configJson the configuration JSON document (opaque; never parsed here)
+     * @param code <code>code</code> (str) Data source code, uppercased before lookup.
+     * @return the result as JSON text
+     * @throws SzConfigToolException library reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND; plus the universal INVALID_INPUT / MISSING_FIELD / INTERNAL wire errors
+     */
+    public static String getDataSourceInterest(String configJson, String code) throws SzConfigToolException {
+        Args wire = new Args();
+        wire.str("code", code);
+        return Invoker.json("get_data_source_interest", configJson, wire);
+    }
+
     /** Optional arguments of {@link #addElement}; unset = omitted (library default). */
     public static final class AddElementOptions {
         final Args wire = new Args();
@@ -5917,6 +5955,68 @@ public final class SzConfigTool {
         wire.str("gplan_desc", gplanDesc);
         String[] f = Invoker.fields(Invoker.result("set_generic_plan", "config_and_json", configJson, wire), "plan_id", "was_created");
         return new SetGenericPlanRecord(f[0], f[1]);
+    }
+
+    /**
+     * List all raw CFG_RCLASS rows sorted by RCLASS_ID.
+     *
+     * <p>Wire name: {@code list_relationship_classes}; group: {@code relationships}.
+     *
+     * @param configJson the configuration JSON document (opaque; never parsed here)
+     * @return the result as JSON text
+     * @throws SzConfigToolException library reason codes: JSON_PARSE, MISSING_SECTION; plus the universal INVALID_INPUT / MISSING_FIELD / INTERNAL wire errors
+     */
+    public static String listRelationshipClasses(String configJson) throws SzConfigToolException {
+        Args wire = new Args();
+        return Invoker.json("list_relationship_classes", configJson, wire);
+    }
+
+    /**
+     * Get one raw CFG_RCLASS row by id or code.
+     *
+     * <p>Wire name: {@code get_relationship_class}; group: {@code relationships}.
+     *
+     * @param configJson the configuration JSON document (opaque; never parsed here)
+     * @param relationshipClass <code>relationship_class</code> (str) Integer string (after trim) = RCLASS_ID; otherwise
+     * a code, trimmed and uppercased.
+     * @return the result as JSON text
+     * @throws SzConfigToolException library reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND; plus the universal INVALID_INPUT / MISSING_FIELD / INTERNAL wire errors
+     */
+    public static String getRelationshipClass(String configJson, String relationshipClass) throws SzConfigToolException {
+        Args wire = new Args();
+        wire.str("relationship_class", relationshipClass);
+        return Invoker.json("get_relationship_class", configJson, wire);
+    }
+
+    /**
+     * List all raw CFG_RTYPE rows sorted by RTYPE_ID.
+     *
+     * <p>Wire name: {@code list_relationship_types}; group: {@code relationships}.
+     *
+     * @param configJson the configuration JSON document (opaque; never parsed here)
+     * @return the result as JSON text
+     * @throws SzConfigToolException library reason codes: JSON_PARSE, MISSING_SECTION; plus the universal INVALID_INPUT / MISSING_FIELD / INTERNAL wire errors
+     */
+    public static String listRelationshipTypes(String configJson) throws SzConfigToolException {
+        Args wire = new Args();
+        return Invoker.json("list_relationship_types", configJson, wire);
+    }
+
+    /**
+     * Get one raw CFG_RTYPE row by id or code.
+     *
+     * <p>Wire name: {@code get_relationship_type}; group: {@code relationships}.
+     *
+     * @param configJson the configuration JSON document (opaque; never parsed here)
+     * @param relationshipType <code>relationship_type</code> (str) Integer string (after trim) = RTYPE_ID; otherwise a
+     * code, trimmed and uppercased.
+     * @return the result as JSON text
+     * @throws SzConfigToolException library reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND; plus the universal INVALID_INPUT / MISSING_FIELD / INTERNAL wire errors
+     */
+    public static String getRelationshipType(String configJson, String relationshipType) throws SzConfigToolException {
+        Args wire = new Args();
+        wire.str("relationship_type", relationshipType);
+        return Invoker.json("get_relationship_type", configJson, wire);
     }
 
     /**

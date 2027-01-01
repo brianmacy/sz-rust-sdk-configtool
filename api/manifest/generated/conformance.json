@@ -6161,6 +6161,158 @@
       ]
     },
     {
+      "group": "datasources",
+      "name": "list_interests_template_is_empty",
+      "steps": [
+        {
+          "fn": "list_data_source_interests",
+          "args": {},
+          "expect": {
+            "kind": "json",
+            "len": 0
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "list_interests_raw_rows",
+      "steps": [
+        {
+          "fn": "list_data_source_interests",
+          "args": {},
+          "config_literal": "{\"G2_CONFIG\": {\"CFG_DSRC\": [{\"DSRC_ID\": 1, \"DSRC_CODE\": \"TEST\"}, {\"DSRC_ID\": 5, \"DSRC_CODE\": \"WATCH\"}], \"CFG_DSRC_INTEREST\": [{\"DSRC_ID\": 5, \"MAX_DEGREE\": 2, \"INTEREST_FLAG\": \"NEAR\"}, {\"DSRC_ID\": 5, \"MAX_DEGREE\": 3, \"INTEREST_FLAG\": \"FAR\"}]}}",
+          "expect": {
+            "contains": [
+              {
+                "DSRC_ID": 5,
+                "MAX_DEGREE": 2,
+                "INTEREST_FLAG": "NEAR"
+              }
+            ],
+            "len": 2
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "list_interests_without_section_is_missing_section",
+      "steps": [
+        {
+          "fn": "list_data_source_interests",
+          "args": {},
+          "config_literal": "{\"G2_CONFIG\": {}}",
+          "expect": {
+            "error": "MISSING_SECTION"
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "list_interests_invalid_config_is_json_parse",
+      "steps": [
+        {
+          "fn": "list_data_source_interests",
+          "args": {},
+          "config_literal": "not json",
+          "expect": {
+            "error": "JSON_PARSE"
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "get_interest_returns_every_row_of_the_source",
+      "steps": [
+        {
+          "fn": "get_data_source_interest",
+          "args": {
+            "code": "watch"
+          },
+          "config_literal": "{\"G2_CONFIG\": {\"CFG_DSRC\": [{\"DSRC_ID\": 1, \"DSRC_CODE\": \"TEST\"}, {\"DSRC_ID\": 5, \"DSRC_CODE\": \"WATCH\"}], \"CFG_DSRC_INTEREST\": [{\"DSRC_ID\": 5, \"MAX_DEGREE\": 2, \"INTEREST_FLAG\": \"NEAR\"}, {\"DSRC_ID\": 5, \"MAX_DEGREE\": 3, \"INTEREST_FLAG\": \"FAR\"}]}}",
+          "expect": {
+            "result": [
+              {
+                "DSRC_ID": 5,
+                "MAX_DEGREE": 2,
+                "INTEREST_FLAG": "NEAR"
+              },
+              {
+                "DSRC_ID": 5,
+                "MAX_DEGREE": 3,
+                "INTEREST_FLAG": "FAR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "get_interest_source_without_rows_is_not_found",
+      "steps": [
+        {
+          "fn": "get_data_source_interest",
+          "args": {
+            "code": "TEST"
+          },
+          "expect": {
+            "error": "NOT_FOUND"
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "get_interest_unknown_source_is_not_found",
+      "steps": [
+        {
+          "fn": "get_data_source_interest",
+          "args": {
+            "code": "NOPE"
+          },
+          "expect": {
+            "error": "NOT_FOUND"
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "get_interest_without_section_is_missing_section",
+      "steps": [
+        {
+          "fn": "get_data_source_interest",
+          "args": {
+            "code": "TEST"
+          },
+          "config_literal": "{\"G2_CONFIG\": {\"CFG_DSRC\": [{\"DSRC_ID\": 1, \"DSRC_CODE\": \"TEST\"}]}}",
+          "expect": {
+            "error": "MISSING_SECTION"
+          }
+        }
+      ]
+    },
+    {
+      "group": "datasources",
+      "name": "get_interest_invalid_config_is_json_parse",
+      "steps": [
+        {
+          "fn": "get_data_source_interest",
+          "args": {
+            "code": "TEST"
+          },
+          "config_literal": "not json",
+          "expect": {
+            "error": "JSON_PARSE"
+          }
+        }
+      ]
+    },
+    {
       "group": "elements",
       "name": "add_defaults",
       "steps": [
@@ -12686,6 +12838,283 @@
             "gplan_desc": "x"
           },
           "config_literal": "x",
+          "expect": {
+            "error": "JSON_PARSE"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "list_classes_raw_rows",
+      "steps": [
+        {
+          "fn": "list_relationship_classes",
+          "args": {},
+          "expect": {
+            "kind": "json",
+            "contains": [
+              {
+                "RCLASS_ID": 2,
+                "RCLASS_CODE": "DISCLOSED",
+                "RCLASS_DESC": "Disclosed",
+                "IS_DISCLOSED": "Yes"
+              }
+            ],
+            "len": 2
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "list_classes_without_section_is_missing_section",
+      "steps": [
+        {
+          "fn": "list_relationship_classes",
+          "args": {},
+          "config_literal": "{\"G2_CONFIG\": {}}",
+          "expect": {
+            "error": "MISSING_SECTION"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "list_classes_invalid_config_is_json_parse",
+      "steps": [
+        {
+          "fn": "list_relationship_classes",
+          "args": {},
+          "config_literal": "not json",
+          "expect": {
+            "error": "JSON_PARSE"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_class_by_id",
+      "steps": [
+        {
+          "fn": "get_relationship_class",
+          "args": {
+            "relationship_class": "2"
+          },
+          "expect": {
+            "result": {
+              "RCLASS_ID": 2,
+              "RCLASS_CODE": "DISCLOSED",
+              "RCLASS_DESC": "Disclosed",
+              "IS_DISCLOSED": "Yes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_class_by_code_case_insensitive",
+      "steps": [
+        {
+          "fn": "get_relationship_class",
+          "args": {
+            "relationship_class": "disclosed"
+          },
+          "expect": {
+            "result": {
+              "RCLASS_ID": 2,
+              "RCLASS_CODE": "DISCLOSED",
+              "RCLASS_DESC": "Disclosed",
+              "IS_DISCLOSED": "Yes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_class_unknown_is_not_found",
+      "steps": [
+        {
+          "fn": "get_relationship_class",
+          "args": {
+            "relationship_class": "NOPE"
+          },
+          "expect": {
+            "error": "NOT_FOUND"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_class_without_section_is_missing_section",
+      "steps": [
+        {
+          "fn": "get_relationship_class",
+          "args": {
+            "relationship_class": "DISCLOSED"
+          },
+          "config_literal": "{\"G2_CONFIG\": {}}",
+          "expect": {
+            "error": "MISSING_SECTION"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_class_invalid_config_is_json_parse",
+      "steps": [
+        {
+          "fn": "get_relationship_class",
+          "args": {
+            "relationship_class": "DISCLOSED"
+          },
+          "config_literal": "not json",
+          "expect": {
+            "error": "JSON_PARSE"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "list_types_raw_rows",
+      "steps": [
+        {
+          "fn": "list_relationship_types",
+          "args": {},
+          "expect": {
+            "kind": "json",
+            "contains": [
+              {
+                "RTYPE_ID": 11,
+                "RTYPE_CODE": "DISCLOSED",
+                "RTYPE_DESC": "Disclosed",
+                "RCLASS_ID": 2,
+                "BREAK_RES": "No"
+              }
+            ],
+            "len": 5
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "list_types_without_section_is_missing_section",
+      "steps": [
+        {
+          "fn": "list_relationship_types",
+          "args": {},
+          "config_literal": "{\"G2_CONFIG\": {}}",
+          "expect": {
+            "error": "MISSING_SECTION"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "list_types_invalid_config_is_json_parse",
+      "steps": [
+        {
+          "fn": "list_relationship_types",
+          "args": {},
+          "config_literal": "not json",
+          "expect": {
+            "error": "JSON_PARSE"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_type_by_id",
+      "steps": [
+        {
+          "fn": "get_relationship_type",
+          "args": {
+            "relationship_type": "11"
+          },
+          "expect": {
+            "result": {
+              "RTYPE_ID": 11,
+              "RTYPE_CODE": "DISCLOSED",
+              "RTYPE_DESC": "Disclosed",
+              "RCLASS_ID": 2,
+              "BREAK_RES": "No"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_type_by_code_case_insensitive",
+      "steps": [
+        {
+          "fn": "get_relationship_type",
+          "args": {
+            "relationship_type": "disclosed"
+          },
+          "expect": {
+            "result": {
+              "RTYPE_ID": 11,
+              "RTYPE_CODE": "DISCLOSED",
+              "RTYPE_DESC": "Disclosed",
+              "RCLASS_ID": 2,
+              "BREAK_RES": "No"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_type_unknown_is_not_found",
+      "steps": [
+        {
+          "fn": "get_relationship_type",
+          "args": {
+            "relationship_type": "NOPE"
+          },
+          "expect": {
+            "error": "NOT_FOUND"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_type_without_section_is_missing_section",
+      "steps": [
+        {
+          "fn": "get_relationship_type",
+          "args": {
+            "relationship_type": "DISCLOSED"
+          },
+          "config_literal": "{\"G2_CONFIG\": {}}",
+          "expect": {
+            "error": "MISSING_SECTION"
+          }
+        }
+      ]
+    },
+    {
+      "group": "relationships",
+      "name": "get_type_invalid_config_is_json_parse",
+      "steps": [
+        {
+          "fn": "get_relationship_type",
+          "args": {
+            "relationship_type": "DISCLOSED"
+          },
+          "config_literal": "not json",
           "expect": {
             "error": "JSON_PARSE"
           }

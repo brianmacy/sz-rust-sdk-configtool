@@ -129,3 +129,56 @@ cases:
     config_literal: '{"G2_CONFIG": {}}'
     args: {code: X}
     expect: {error: MISSING_SECTION}
+
+  - name: list_interests_template_is_empty
+    fn: list_data_source_interests
+    expect: {kind: json, len: 0}
+
+  - name: list_interests_raw_rows
+    fn: list_data_source_interests
+    config_literal: '{"G2_CONFIG": {"CFG_DSRC": [{"DSRC_ID": 1, "DSRC_CODE": "TEST"}, {"DSRC_ID": 5, "DSRC_CODE": "WATCH"}], "CFG_DSRC_INTEREST": [{"DSRC_ID": 5, "MAX_DEGREE": 2, "INTEREST_FLAG": "NEAR"}, {"DSRC_ID": 5, "MAX_DEGREE": 3, "INTEREST_FLAG": "FAR"}]}}'
+    expect:
+      len: 2
+      contains:
+        - {DSRC_ID: 5, MAX_DEGREE: 2, INTEREST_FLAG: NEAR}
+
+  - name: list_interests_without_section_is_missing_section
+    fn: list_data_source_interests
+    config_literal: '{"G2_CONFIG": {}}'
+    expect: {error: MISSING_SECTION}
+
+  - name: list_interests_invalid_config_is_json_parse
+    fn: list_data_source_interests
+    config_literal: "not json"
+    expect: {error: JSON_PARSE}
+
+  - name: get_interest_returns_every_row_of_the_source
+    fn: get_data_source_interest
+    config_literal: '{"G2_CONFIG": {"CFG_DSRC": [{"DSRC_ID": 1, "DSRC_CODE": "TEST"}, {"DSRC_ID": 5, "DSRC_CODE": "WATCH"}], "CFG_DSRC_INTEREST": [{"DSRC_ID": 5, "MAX_DEGREE": 2, "INTEREST_FLAG": "NEAR"}, {"DSRC_ID": 5, "MAX_DEGREE": 3, "INTEREST_FLAG": "FAR"}]}}'
+    args: {code: watch}
+    expect:
+      result:
+        - {DSRC_ID: 5, MAX_DEGREE: 2, INTEREST_FLAG: NEAR}
+        - {DSRC_ID: 5, MAX_DEGREE: 3, INTEREST_FLAG: FAR}
+
+  - name: get_interest_source_without_rows_is_not_found
+    fn: get_data_source_interest
+    args: {code: TEST}
+    expect: {error: NOT_FOUND}
+
+  - name: get_interest_unknown_source_is_not_found
+    fn: get_data_source_interest
+    args: {code: NOPE}
+    expect: {error: NOT_FOUND}
+
+  - name: get_interest_without_section_is_missing_section
+    fn: get_data_source_interest
+    config_literal: '{"G2_CONFIG": {"CFG_DSRC": [{"DSRC_ID": 1, "DSRC_CODE": "TEST"}]}}'
+    args: {code: TEST}
+    expect: {error: MISSING_SECTION}
+
+  - name: get_interest_invalid_config_is_json_parse
+    fn: get_data_source_interest
+    config_literal: "not json"
+    args: {code: TEST}
+    expect: {error: JSON_PARSE}

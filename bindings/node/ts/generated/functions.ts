@@ -2174,6 +2174,65 @@ export function setDataSource(config: string, options: SetDataSourceOptions): st
   return rt.callConfig(setDataSourceSpec, config, options);
 }
 
+const listDataSourceInterestsSpec: rt.FnSpec = {
+  name: "listDataSourceInterests",
+  wire: "list_data_source_interests",
+  args: [],
+};
+
+/**
+ * List all raw CFG_DSRC_INTEREST rows in config order.
+ *
+ * @remarks
+ * Rows carry DSRC_ID, MAX_DEGREE and INTEREST_FLAG. The template has the section with no rows, so it yields [].
+ *
+ * Wire name: `list_data_source_interests` (group `datasources`).
+ *
+ * @param config - The configuration JSON text (opaque; never parsed by this binding).
+ * @returns The result as JSON text (not parsed; use `JSON.parse`).
+ * @throws {@link SzConfigToolError} `code` one of: JSON_PARSE, MISSING_SECTION; plus the wire errors INVALID_INPUT, MISSING_FIELD, INTERNAL.
+ */
+export function listDataSourceInterests(config: string): string {
+  return rt.callJson(listDataSourceInterestsSpec, config);
+}
+
+/**
+ * Arguments of {@link getDataSourceInterest}.
+ */
+export interface GetDataSourceInterestOptions {
+  /**
+   * Data source code, uppercased before lookup.
+   *
+   * Wire name: `code`.
+   */
+  readonly code: string;
+}
+
+const getDataSourceInterestSpec: rt.FnSpec = {
+  name: "getDataSourceInterest",
+  wire: "get_data_source_interest",
+  args: [
+    ["code", "code", true],
+  ],
+};
+
+/**
+ * Get the raw CFG_DSRC_INTEREST rows of one data source.
+ *
+ * @remarks
+ * Result is an ARRAY: a data source may have several rows, one per degree and flag. NOT_FOUND when the data source does not exist or has no rows.
+ *
+ * Wire name: `get_data_source_interest` (group `datasources`).
+ *
+ * @param config - The configuration JSON text (opaque; never parsed by this binding).
+ * @param options - Arguments; see {@link GetDataSourceInterestOptions}.
+ * @returns The result as JSON text (not parsed; use `JSON.parse`).
+ * @throws {@link SzConfigToolError} `code` one of: JSON_PARSE, MISSING_SECTION, NOT_FOUND; plus the wire errors INVALID_INPUT, MISSING_FIELD, INTERNAL.
+ */
+export function getDataSourceInterest(config: string, options: GetDataSourceInterestOptions): string {
+  return rt.callJson(getDataSourceInterestSpec, config, options);
+}
+
 /**
  * Arguments of {@link addElement}.
  */
@@ -4989,6 +5048,112 @@ export function setGenericPlanResult(config: string, options: SetGenericPlanOpti
   return rt.callNamed<SetGenericPlanRecord>(setGenericPlanResultSpec, config, options, [["plan_id", "planId"], ["was_created", "wasCreated"]]);
 }
 
+const listRelationshipClassesSpec: rt.FnSpec = {
+  name: "listRelationshipClasses",
+  wire: "list_relationship_classes",
+  args: [],
+};
+
+/**
+ * List all raw CFG_RCLASS rows sorted by RCLASS_ID.
+ *
+ * Wire name: `list_relationship_classes` (group `relationships`).
+ *
+ * @param config - The configuration JSON text (opaque; never parsed by this binding).
+ * @returns The result as JSON text (not parsed; use `JSON.parse`).
+ * @throws {@link SzConfigToolError} `code` one of: JSON_PARSE, MISSING_SECTION; plus the wire errors INVALID_INPUT, MISSING_FIELD, INTERNAL.
+ */
+export function listRelationshipClasses(config: string): string {
+  return rt.callJson(listRelationshipClassesSpec, config);
+}
+
+/**
+ * Arguments of {@link getRelationshipClass}.
+ */
+export interface GetRelationshipClassOptions {
+  /**
+   * Integer string (after trim) = RCLASS_ID; otherwise a code, trimmed and uppercased.
+   *
+   * Wire name: `relationship_class`.
+   */
+  readonly relationshipClass: string;
+}
+
+const getRelationshipClassSpec: rt.FnSpec = {
+  name: "getRelationshipClass",
+  wire: "get_relationship_class",
+  args: [
+    ["relationshipClass", "relationship_class", true],
+  ],
+};
+
+/**
+ * Get one raw CFG_RCLASS row by id or code.
+ *
+ * Wire name: `get_relationship_class` (group `relationships`).
+ *
+ * @param config - The configuration JSON text (opaque; never parsed by this binding).
+ * @param options - Arguments; see {@link GetRelationshipClassOptions}.
+ * @returns The result as JSON text (not parsed; use `JSON.parse`).
+ * @throws {@link SzConfigToolError} `code` one of: JSON_PARSE, MISSING_SECTION, NOT_FOUND; plus the wire errors INVALID_INPUT, MISSING_FIELD, INTERNAL.
+ */
+export function getRelationshipClass(config: string, options: GetRelationshipClassOptions): string {
+  return rt.callJson(getRelationshipClassSpec, config, options);
+}
+
+const listRelationshipTypesSpec: rt.FnSpec = {
+  name: "listRelationshipTypes",
+  wire: "list_relationship_types",
+  args: [],
+};
+
+/**
+ * List all raw CFG_RTYPE rows sorted by RTYPE_ID.
+ *
+ * Wire name: `list_relationship_types` (group `relationships`).
+ *
+ * @param config - The configuration JSON text (opaque; never parsed by this binding).
+ * @returns The result as JSON text (not parsed; use `JSON.parse`).
+ * @throws {@link SzConfigToolError} `code` one of: JSON_PARSE, MISSING_SECTION; plus the wire errors INVALID_INPUT, MISSING_FIELD, INTERNAL.
+ */
+export function listRelationshipTypes(config: string): string {
+  return rt.callJson(listRelationshipTypesSpec, config);
+}
+
+/**
+ * Arguments of {@link getRelationshipType}.
+ */
+export interface GetRelationshipTypeOptions {
+  /**
+   * Integer string (after trim) = RTYPE_ID; otherwise a code, trimmed and uppercased.
+   *
+   * Wire name: `relationship_type`.
+   */
+  readonly relationshipType: string;
+}
+
+const getRelationshipTypeSpec: rt.FnSpec = {
+  name: "getRelationshipType",
+  wire: "get_relationship_type",
+  args: [
+    ["relationshipType", "relationship_type", true],
+  ],
+};
+
+/**
+ * Get one raw CFG_RTYPE row by id or code.
+ *
+ * Wire name: `get_relationship_type` (group `relationships`).
+ *
+ * @param config - The configuration JSON text (opaque; never parsed by this binding).
+ * @param options - Arguments; see {@link GetRelationshipTypeOptions}.
+ * @returns The result as JSON text (not parsed; use `JSON.parse`).
+ * @throws {@link SzConfigToolError} `code` one of: JSON_PARSE, MISSING_SECTION, NOT_FOUND; plus the wire errors INVALID_INPUT, MISSING_FIELD, INTERNAL.
+ */
+export function getRelationshipType(config: string, options: GetRelationshipTypeOptions): string {
+  return rt.callJson(getRelationshipTypeSpec, config, options);
+}
+
 /**
  * Arguments of {@link addRule}.
  */
@@ -6294,6 +6459,8 @@ export const TYPED_FUNCTION_NAMES: readonly string[] = [
   "get_data_source",
   "list_data_sources",
   "set_data_source",
+  "list_data_source_interests",
+  "get_data_source_interest",
   "add_element",
   "delete_element",
   "get_element",
@@ -6348,6 +6515,10 @@ export const TYPED_FUNCTION_NAMES: readonly string[] = [
   "delete_generic_plan",
   "list_generic_plans",
   "set_generic_plan",
+  "list_relationship_classes",
+  "get_relationship_class",
+  "list_relationship_types",
+  "get_relationship_type",
   "add_rule",
   "delete_rule",
   "get_rule",

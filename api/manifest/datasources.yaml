@@ -1,4 +1,4 @@
-# CFG_DSRC — data sources. Root module: src/datasources.rs (5 pub fns, all here).
+# CFG_DSRC, CFG_DSRC_INTEREST — data sources. Root module: src/datasources.rs (7 pub fns, all here).
 group: datasources
 
 functions:
@@ -92,3 +92,28 @@ functions:
       C typed export takes an updates JSON object whose key is camelCase
       `retentionLevel`; a non-string value there is silently ignored (treated as
       absent).
+
+  - name: list_data_source_interests
+    doc: List all raw CFG_DSRC_INTEREST rows in config order.
+    rust: datasources::list_data_source_interests
+    c_symbol: SzConfigTool_listDataSourceInterests
+    args: []
+    returns: json
+    errors: [JSON_PARSE, MISSING_SECTION]
+    notes: >-
+      Rows carry DSRC_ID, MAX_DEGREE and INTEREST_FLAG. The template has the section
+      with no rows, so it yields [].
+
+  - name: get_data_source_interest
+    doc: Get the raw CFG_DSRC_INTEREST rows of one data source.
+    rust: datasources::get_data_source_interest
+    c_symbol: SzConfigTool_getDataSourceInterest
+    args:
+      - name: code
+        type: str
+        semantics: Data source code, uppercased before lookup.
+    returns: json
+    errors: [JSON_PARSE, MISSING_SECTION, NOT_FOUND]
+    notes: >-
+      Result is an ARRAY: a data source may have several rows, one per degree and
+      flag. NOT_FOUND when the data source does not exist or has no rows.

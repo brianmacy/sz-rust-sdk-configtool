@@ -1204,6 +1204,35 @@ namespace Sz.ConfigTool
             return NativeCall.Config("set_data_source", configJson, args.ToJson());
         }
 
+        /// <summary>List all raw CFG_DSRC_INTEREST rows in config order.</summary>
+        /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
+        /// <returns>The result, as JSON text.</returns>
+        /// <remarks>
+        /// Rows carry DSRC_ID, MAX_DEGREE and INTEREST_FLAG. The template has the section with no rows, so it yields [].
+        /// Wire name: <c>list_data_source_interests</c>.
+        /// </remarks>
+        /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION (plus the universal wire errors).</exception>
+        public static string ListDataSourceInterests(string configJson)
+        {
+            return NativeCall.Json("list_data_source_interests", configJson, "{}");
+        }
+
+        /// <summary>Get the raw CFG_DSRC_INTEREST rows of one data source.</summary>
+        /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
+        /// <param name="code">Data source code, uppercased before lookup.</param>
+        /// <returns>The result, as JSON text.</returns>
+        /// <remarks>
+        /// Result is an ARRAY: a data source may have several rows, one per degree and flag. NOT_FOUND when the data source does not exist or has no rows.
+        /// Wire name: <c>get_data_source_interest</c>.
+        /// </remarks>
+        /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND (plus the universal wire errors).</exception>
+        public static string GetDataSourceInterest(string configJson, string code)
+        {
+            var args = new ArgsWriter();
+            args.Str("code", code, nameof(code));
+            return NativeCall.Json("get_data_source_interest", configJson, args.ToJson());
+        }
+
         /// <summary>Add an element (CFG_FELEM row).</summary>
         /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
         /// <param name="code">Uppercased; duplicate (exact match on the uppercased code) is ALREADY_EXISTS.</param>
@@ -2550,6 +2579,60 @@ namespace Sz.ConfigTool
             var r = NativeCall.ConfigAndJsonResult("set_generic_plan", configJson, args.ToJson());
             string[] m = NativeCall.Members(r, "plan_id", "was_created");
             return new SetGenericPlanRecord(m[0], m[1]);
+        }
+
+        /// <summary>List all raw CFG_RCLASS rows sorted by RCLASS_ID.</summary>
+        /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
+        /// <returns>The result, as JSON text.</returns>
+        /// <remarks>
+        /// Wire name: <c>list_relationship_classes</c>.
+        /// </remarks>
+        /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION (plus the universal wire errors).</exception>
+        public static string ListRelationshipClasses(string configJson)
+        {
+            return NativeCall.Json("list_relationship_classes", configJson, "{}");
+        }
+
+        /// <summary>Get one raw CFG_RCLASS row by id or code.</summary>
+        /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
+        /// <param name="relationshipClass">Integer string (after trim) = RCLASS_ID; otherwise a code, trimmed and uppercased.</param>
+        /// <returns>The result, as JSON text.</returns>
+        /// <remarks>
+        /// Wire name: <c>get_relationship_class</c>.
+        /// </remarks>
+        /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND (plus the universal wire errors).</exception>
+        public static string GetRelationshipClass(string configJson, string relationshipClass)
+        {
+            var args = new ArgsWriter();
+            args.Str("relationship_class", relationshipClass, nameof(relationshipClass));
+            return NativeCall.Json("get_relationship_class", configJson, args.ToJson());
+        }
+
+        /// <summary>List all raw CFG_RTYPE rows sorted by RTYPE_ID.</summary>
+        /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
+        /// <returns>The result, as JSON text.</returns>
+        /// <remarks>
+        /// Wire name: <c>list_relationship_types</c>.
+        /// </remarks>
+        /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION (plus the universal wire errors).</exception>
+        public static string ListRelationshipTypes(string configJson)
+        {
+            return NativeCall.Json("list_relationship_types", configJson, "{}");
+        }
+
+        /// <summary>Get one raw CFG_RTYPE row by id or code.</summary>
+        /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
+        /// <param name="relationshipType">Integer string (after trim) = RTYPE_ID; otherwise a code, trimmed and uppercased.</param>
+        /// <returns>The result, as JSON text.</returns>
+        /// <remarks>
+        /// Wire name: <c>get_relationship_type</c>.
+        /// </remarks>
+        /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND (plus the universal wire errors).</exception>
+        public static string GetRelationshipType(string configJson, string relationshipType)
+        {
+            var args = new ArgsWriter();
+            args.Str("relationship_type", relationshipType, nameof(relationshipType));
+            return NativeCall.Json("get_relationship_type", configJson, args.ToJson());
         }
 
         /// <summary>Add an entity resolution rule (CFG_ERRULE row), returning the assigned ERRULE_ID.</summary>

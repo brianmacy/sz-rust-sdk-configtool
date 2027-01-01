@@ -1,0 +1,98 @@
+# Conformance cases for the `relationships` group. Every case starts from the
+# REAL template config (project.yaml paths.fixture).
+group: relationships
+
+cases:
+  - name: list_classes_raw_rows
+    fn: list_relationship_classes
+    expect:
+      kind: json
+      len: 2
+      contains:
+        - {RCLASS_ID: 2, RCLASS_CODE: DISCLOSED, RCLASS_DESC: Disclosed, IS_DISCLOSED: "Yes"}
+
+  - name: list_classes_without_section_is_missing_section
+    fn: list_relationship_classes
+    config_literal: '{"G2_CONFIG": {}}'
+    expect: {error: MISSING_SECTION}
+
+  - name: list_classes_invalid_config_is_json_parse
+    fn: list_relationship_classes
+    config_literal: "not json"
+    expect: {error: JSON_PARSE}
+
+  - name: get_class_by_id
+    fn: get_relationship_class
+    args: {relationship_class: "2"}
+    expect:
+      result: {RCLASS_ID: 2, RCLASS_CODE: DISCLOSED, RCLASS_DESC: Disclosed, IS_DISCLOSED: "Yes"}
+
+  - name: get_class_by_code_case_insensitive
+    fn: get_relationship_class
+    args: {relationship_class: disclosed}
+    expect:
+      result: {RCLASS_ID: 2, RCLASS_CODE: DISCLOSED, RCLASS_DESC: Disclosed, IS_DISCLOSED: "Yes"}
+
+  - name: get_class_unknown_is_not_found
+    fn: get_relationship_class
+    args: {relationship_class: NOPE}
+    expect: {error: NOT_FOUND}
+
+  - name: get_class_without_section_is_missing_section
+    fn: get_relationship_class
+    config_literal: '{"G2_CONFIG": {}}'
+    args: {relationship_class: DISCLOSED}
+    expect: {error: MISSING_SECTION}
+
+  - name: get_class_invalid_config_is_json_parse
+    fn: get_relationship_class
+    config_literal: "not json"
+    args: {relationship_class: DISCLOSED}
+    expect: {error: JSON_PARSE}
+
+  - name: list_types_raw_rows
+    fn: list_relationship_types
+    expect:
+      kind: json
+      len: 5
+      contains:
+        - {RTYPE_ID: 11, RTYPE_CODE: DISCLOSED, RTYPE_DESC: Disclosed, RCLASS_ID: 2, BREAK_RES: "No"}
+
+  - name: list_types_without_section_is_missing_section
+    fn: list_relationship_types
+    config_literal: '{"G2_CONFIG": {}}'
+    expect: {error: MISSING_SECTION}
+
+  - name: list_types_invalid_config_is_json_parse
+    fn: list_relationship_types
+    config_literal: "not json"
+    expect: {error: JSON_PARSE}
+
+  - name: get_type_by_id
+    fn: get_relationship_type
+    args: {relationship_type: "11"}
+    expect:
+      result: {RTYPE_ID: 11, RTYPE_CODE: DISCLOSED, RTYPE_DESC: Disclosed, RCLASS_ID: 2, BREAK_RES: "No"}
+
+  - name: get_type_by_code_case_insensitive
+    fn: get_relationship_type
+    args: {relationship_type: disclosed}
+    expect:
+      result: {RTYPE_ID: 11, RTYPE_CODE: DISCLOSED, RTYPE_DESC: Disclosed, RCLASS_ID: 2, BREAK_RES: "No"}
+
+  - name: get_type_unknown_is_not_found
+    fn: get_relationship_type
+    args: {relationship_type: NOPE}
+    expect: {error: NOT_FOUND}
+
+  - name: get_type_without_section_is_missing_section
+    fn: get_relationship_type
+    config_literal: '{"G2_CONFIG": {}}'
+    args: {relationship_type: DISCLOSED}
+    expect: {error: MISSING_SECTION}
+
+  - name: get_type_invalid_config_is_json_parse
+    fn: get_relationship_type
+    config_literal: "not json"
+    args: {relationship_type: DISCLOSED}
+    expect: {error: JSON_PARSE}

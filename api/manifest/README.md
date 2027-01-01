@@ -82,7 +82,7 @@ must add a converter, append a clearly-named fn with its own unit test.
 
 ## Remaining groups (A2)
 
-Root-lib `pub fn` counts per module (A1 mapped `datasources` 5, `attributes` 5):
+Root-lib `pub fn` counts per module (A1 mapped `datasources` 7, `attributes` 5):
 
 | Module | pub fns | Module | pub fns |
 |---|---|---|---|
@@ -96,7 +96,7 @@ Root-lib `pub fn` counts per module (A1 mapped `datasources` 5, `attributes` 5):
 | config_sections | 7 | functions/validation | 6 |
 | behavior_overrides | 5 | fragments | 5 |
 | rules | 5 | generic_plans | 4 |
-| search_profiles | 4 | | |
+| search_profiles | 4 | relationships | 4 |
 | versioning | 4 | system_params | 2 |
 | settings | 1 | export | 1 |
 | validation | 1 | behavior_domain | 3 |
