@@ -6232,7 +6232,7 @@
           "args": {
             "code": "watch"
           },
-          "config_literal": "{\"G2_CONFIG\": {\"CFG_DSRC\": [{\"DSRC_ID\": 1, \"DSRC_CODE\": \"TEST\"}, {\"DSRC_ID\": 5, \"DSRC_CODE\": \"WATCH\"}], \"CFG_DSRC_INTEREST\": [{\"DSRC_ID\": 5, \"MAX_DEGREE\": 2, \"INTEREST_FLAG\": \"NEAR\"}, {\"DSRC_ID\": 5, \"MAX_DEGREE\": 3, \"INTEREST_FLAG\": \"FAR\"}]}}",
+          "config_literal": "{\"G2_CONFIG\": {\"CFG_DSRC\": [{\"DSRC_ID\": 1, \"DSRC_CODE\": \"TEST\"}, {\"DSRC_ID\": 5, \"DSRC_CODE\": \"WATCH\"}, {\"DSRC_ID\": 7, \"DSRC_CODE\": \"PLAIN\"}], \"CFG_DSRC_INTEREST\": [{\"DSRC_ID\": 1, \"MAX_DEGREE\": 1, \"INTEREST_FLAG\": \"OTHER\"}, {\"DSRC_ID\": 5, \"MAX_DEGREE\": 2, \"INTEREST_FLAG\": \"NEAR\"}, {\"DSRC_ID\": 5, \"MAX_DEGREE\": 3, \"INTEREST_FLAG\": \"FAR\"}]}}",
           "expect": {
             "result": [
               {
@@ -6257,8 +6257,9 @@
         {
           "fn": "get_data_source_interest",
           "args": {
-            "code": "TEST"
+            "code": "PLAIN"
           },
+          "config_literal": "{\"G2_CONFIG\": {\"CFG_DSRC\": [{\"DSRC_ID\": 1, \"DSRC_CODE\": \"TEST\"}, {\"DSRC_ID\": 5, \"DSRC_CODE\": \"WATCH\"}, {\"DSRC_ID\": 7, \"DSRC_CODE\": \"PLAIN\"}], \"CFG_DSRC_INTEREST\": [{\"DSRC_ID\": 1, \"MAX_DEGREE\": 1, \"INTEREST_FLAG\": \"OTHER\"}, {\"DSRC_ID\": 5, \"MAX_DEGREE\": 2, \"INTEREST_FLAG\": \"NEAR\"}, {\"DSRC_ID\": 5, \"MAX_DEGREE\": 3, \"INTEREST_FLAG\": \"FAR\"}]}}",
           "expect": {
             "error": "NOT_FOUND"
           }

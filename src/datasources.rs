@@ -477,4 +477,29 @@ mod tests {
         let dsrc = &value["G2_CONFIG"]["CFG_DSRC"][0];
         assert_eq!(dsrc["DSRC_ID"], json!(1000));
     }
+
+    const INTERESTS: &str = r#"{"G2_CONFIG":{
+        "CFG_DSRC":[{"DSRC_ID":1,"DSRC_CODE":"TEST"},{"DSRC_ID":5,"DSRC_CODE":"WATCH"},
+                    {"DSRC_ID":7,"DSRC_CODE":"PLAIN"}],
+        "CFG_DSRC_INTEREST":[{"DSRC_ID":1,"MAX_DEGREE":1,"INTEREST_FLAG":"OTHER"},
+                             {"DSRC_ID":5,"MAX_DEGREE":2,"INTEREST_FLAG":"NEAR"},
+                             {"DSRC_ID":5,"MAX_DEGREE":3,"INTEREST_FLAG":"FAR"}]}}"#;
+
+    #[test]
+    fn test_get_data_source_interest_returns_only_that_source() {
+        assert_eq!(list_data_source_interests(INTERESTS).unwrap().len(), 3);
+        assert_eq!(
+            get_data_source_interest(INTERESTS, "watch").unwrap(),
+            vec![
+                json!({"DSRC_ID": 5, "MAX_DEGREE": 2, "INTEREST_FLAG": "NEAR"}),
+                json!({"DSRC_ID": 5, "MAX_DEGREE": 3, "INTEREST_FLAG": "FAR"}),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_get_data_source_interest_without_rows_is_not_found() {
+        let err = get_data_source_interest(INTERESTS, "PLAIN").unwrap_err();
+        assert!(matches!(err, SzConfigError::NotFound(_)), "{err:?}");
+    }
 }

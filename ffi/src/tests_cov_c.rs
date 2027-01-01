@@ -444,6 +444,20 @@ fn test_relationship_and_interest_reads() {
         SzConfigTool_getDataSourceInterest(config.as_ptr(), test.as_ptr()),
         -2,
     );
+    assert_eq!(last_reason().as_deref(), Some("NOT_FOUND"));
+
+    let config = cs(
+        r#"{"G2_CONFIG":{"CFG_DSRC":[{"DSRC_ID":1,"DSRC_CODE":"TEST"},{"DSRC_ID":5,"DSRC_CODE":"WATCH"}],"CFG_DSRC_INTEREST":[{"DSRC_ID":1,"MAX_DEGREE":1,"INTEREST_FLAG":"OTHER"},{"DSRC_ID":5,"MAX_DEGREE":2,"INTEREST_FLAG":"NEAR"}]}}"#,
+    );
+    let watch = cs("watch");
+    let rows = ok(SzConfigTool_getDataSourceInterest(
+        config.as_ptr(),
+        watch.as_ptr(),
+    ));
+    assert_eq!(
+        rows,
+        r#"[{"DSRC_ID":5,"MAX_DEGREE":2,"INTEREST_FLAG":"NEAR"}]"#
+    );
 }
 
 #[test]

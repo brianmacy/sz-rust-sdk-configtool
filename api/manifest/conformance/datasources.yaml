@@ -154,7 +154,7 @@ cases:
 
   - name: get_interest_returns_every_row_of_the_source
     fn: get_data_source_interest
-    config_literal: '{"G2_CONFIG": {"CFG_DSRC": [{"DSRC_ID": 1, "DSRC_CODE": "TEST"}, {"DSRC_ID": 5, "DSRC_CODE": "WATCH"}], "CFG_DSRC_INTEREST": [{"DSRC_ID": 5, "MAX_DEGREE": 2, "INTEREST_FLAG": "NEAR"}, {"DSRC_ID": 5, "MAX_DEGREE": 3, "INTEREST_FLAG": "FAR"}]}}'
+    config_literal: '{"G2_CONFIG": {"CFG_DSRC": [{"DSRC_ID": 1, "DSRC_CODE": "TEST"}, {"DSRC_ID": 5, "DSRC_CODE": "WATCH"}, {"DSRC_ID": 7, "DSRC_CODE": "PLAIN"}], "CFG_DSRC_INTEREST": [{"DSRC_ID": 1, "MAX_DEGREE": 1, "INTEREST_FLAG": "OTHER"}, {"DSRC_ID": 5, "MAX_DEGREE": 2, "INTEREST_FLAG": "NEAR"}, {"DSRC_ID": 5, "MAX_DEGREE": 3, "INTEREST_FLAG": "FAR"}]}}'
     args: {code: watch}
     expect:
       result:
@@ -163,7 +163,8 @@ cases:
 
   - name: get_interest_source_without_rows_is_not_found
     fn: get_data_source_interest
-    args: {code: TEST}
+    config_literal: '{"G2_CONFIG": {"CFG_DSRC": [{"DSRC_ID": 1, "DSRC_CODE": "TEST"}, {"DSRC_ID": 5, "DSRC_CODE": "WATCH"}, {"DSRC_ID": 7, "DSRC_CODE": "PLAIN"}], "CFG_DSRC_INTEREST": [{"DSRC_ID": 1, "MAX_DEGREE": 1, "INTEREST_FLAG": "OTHER"}, {"DSRC_ID": 5, "MAX_DEGREE": 2, "INTEREST_FLAG": "NEAR"}, {"DSRC_ID": 5, "MAX_DEGREE": 3, "INTEREST_FLAG": "FAR"}]}}'
+    args: {code: PLAIN}
     expect: {error: NOT_FOUND}
 
   - name: get_interest_unknown_source_is_not_found
