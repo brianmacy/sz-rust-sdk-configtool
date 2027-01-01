@@ -1018,6 +1018,22 @@ namespace Sz.ConfigTool
             return NativeCall.Json("get_config_section", configJson, args.ToJson());
         }
 
+        /// <summary>Get several sections as stored, with one parse of the configuration.</summary>
+        /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
+        /// <param name="sectionNames">Names matched EXACTLY (case-sensitive), like get_config_section. An unknown name is NOT an error: it is left out of the result.</param>
+        /// <returns>The result, as JSON text.</returns>
+        /// <remarks>
+        /// Result is an object {section name: value as stored}. Unlike get_config_section, a null section stays null and a non-array section is not wrapped in an array. NOT_FOUND means the configuration has no G2_CONFIG object. Use this to read many sections: get_config_section parses the whole configuration on every call.
+        /// Wire name: <c>get_config_sections</c>.
+        /// </remarks>
+        /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, NOT_FOUND (plus the universal wire errors).</exception>
+        public static string GetConfigSections(string configJson, System.Collections.Generic.IReadOnlyList<string> sectionNames)
+        {
+            var args = new ArgsWriter();
+            args.StrList("section_names", sectionNames, nameof(sectionNames));
+            return NativeCall.Json("get_config_sections", configJson, args.ToJson());
+        }
+
         /// <summary>Report whether a top-level section is empty (null or []).</summary>
         /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
         /// <param name="sectionName">Matched EXACTLY (case-sensitive, not uppercased). Unknown name is NOT_FOUND.</param>

@@ -1151,6 +1151,21 @@ struct GetConfigSectionOptions {
     return std::move(sz_env.result);
 }
 
+/// @brief Get several sections as stored, with one parse of the configuration.
+///
+/// Result is an object {section name: value as stored}. Unlike get_config_section, a null section stays null and a non-array section is not wrapped in an array. NOT_FOUND means the configuration has no G2_CONFIG object. Use this to read many sections: get_config_section parses the whole configuration on every call.
+///
+/// @param config_json Configuration JSON (opaque; passed byte-exact).
+/// @param section_names Wire arg `section_names` (str_list). Names matched EXACTLY (case-sensitive), like get_config_section. An unknown name is NOT an error: it is left out of the result.
+/// @return The result as JSON text.
+/// @throws SzConfigToolException Library reason codes: JSON_PARSE, NOT_FOUND.
+[[nodiscard]] inline std::string GetConfigSections(const std::string& config_json, const std::vector<std::string>& section_names) {
+    detail::ArgsWriter sz_args;
+    sz_args.StrList("section_names", section_names);
+    auto sz_env = detail::Call("get_config_sections", config_json, sz_args.Finish(), ResultKind::Json);
+    return std::move(sz_env.result);
+}
+
 /// @brief Report whether a top-level section is empty (null or []).
 ///
 /// Result is a JSON boolean: true for null or [], false otherwise (any non-array, non-null value such as an object counts as non-empty).

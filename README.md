@@ -9,7 +9,7 @@ Pure Rust library for manipulating Senzing configuration JSON documents.
 
 ## Overview
 
-`sz_configtool_lib` provides 175 public functions across 32 modules (132 configuration functions in the binding manifest) for programmatic manipulation of Senzing configuration documents (g2config.json). The library contains only pure business logic with no display formatting, making it ideal for automation scripts, migration tools, and external integrations.
+`sz_configtool_lib` provides 176 public functions across 32 modules (133 configuration functions in the binding manifest) for programmatic manipulation of Senzing configuration documents (g2config.json). The library contains only pure business logic with no display formatting, making it ideal for automation scripts, migration tools, and external integrations.
 
 ### ⚠️ Important Note on Usage
 
@@ -229,9 +229,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ## Module Organization
 
 Counts are public free functions (`pub fn`) per module; the crate has
-175 in 32 public modules (24 top-level, 4 under `calls`, 4 under
+176 in 32 public modules (24 top-level, 4 under `calls`, 4 under
 `functions`). The binding manifest (`api/manifest/`) covers the configuration
-functions among them: 132 functions in 25 groups.
+functions among them: 133 functions in 25 groups.
 
 ### Core Infrastructure
 
@@ -260,7 +260,7 @@ functions among them: 132 functions in 25 groups.
 
 ### System Management
 
-- **`config_sections`** (7) - G2_CONFIG section manipulation
+- **`config_sections`** (8) - G2_CONFIG section manipulation
 - **`system_params`** (2) - System parameters
 - **`versioning`** (4) - Version management
 

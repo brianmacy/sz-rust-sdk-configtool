@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## Project Overview
 
-This is a pure Rust library for manipulating Senzing configuration JSON documents (g2config.json). It provides 175 public functions across 32 modules (132 configuration functions in the binding manifest, 25 groups) for programmatic configuration management without any display logic or CLI dependencies.
+This is a pure Rust library for manipulating Senzing configuration JSON documents (g2config.json). It provides 176 public functions across 32 modules (133 configuration functions in the binding manifest, 25 groups) for programmatic configuration management without any display logic or CLI dependencies.
 
 ### ⚠️ Important Context
 

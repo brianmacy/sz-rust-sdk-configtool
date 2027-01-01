@@ -296,6 +296,10 @@ inline const std::map<std::string, TypedCall>& TypedFunctions() {
         }
         return Outcome::FromJson(szconfigtool::GetConfigSection(config, args.Str("section_name"), options));
     }},
+    {"get_config_sections", [](const std::string& config, const TestArgs& args) -> Outcome {
+        args.CheckKnown({"section_names"});
+        return Outcome::FromJson(szconfigtool::GetConfigSections(config, args.StrList("section_names")));
+    }},
     {"config_section_is_empty", [](const std::string& config, const TestArgs& args) -> Outcome {
         args.CheckKnown({"section_name"});
         return Outcome::FromJson(szconfigtool::ConfigSectionIsEmpty(config, args.Str("section_name")));

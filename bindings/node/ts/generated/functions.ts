@@ -1796,6 +1796,43 @@ export function getConfigSection(config: string, options: GetConfigSectionOption
 }
 
 /**
+ * Arguments of {@link getConfigSections}.
+ */
+export interface GetConfigSectionsOptions {
+  /**
+   * Names matched EXACTLY (case-sensitive), like get_config_section. An unknown name is NOT an error: it is left out of the result.
+   *
+   * Wire name: `section_names`.
+   */
+  readonly sectionNames: readonly string[];
+}
+
+const getConfigSectionsSpec: rt.FnSpec = {
+  name: "getConfigSections",
+  wire: "get_config_sections",
+  args: [
+    ["sectionNames", "section_names", true],
+  ],
+};
+
+/**
+ * Get several sections as stored, with one parse of the configuration.
+ *
+ * @remarks
+ * Result is an object {section name: value as stored}. Unlike get_config_section, a null section stays null and a non-array section is not wrapped in an array. NOT_FOUND means the configuration has no G2_CONFIG object. Use this to read many sections: get_config_section parses the whole configuration on every call.
+ *
+ * Wire name: `get_config_sections` (group `config_sections`).
+ *
+ * @param config - The configuration JSON text (opaque; never parsed by this binding).
+ * @param options - Arguments; see {@link GetConfigSectionsOptions}.
+ * @returns The result as JSON text (not parsed; use `JSON.parse`).
+ * @throws {@link SzConfigToolError} `code` one of: JSON_PARSE, NOT_FOUND; plus the wire errors INVALID_INPUT, MISSING_FIELD, INTERNAL.
+ */
+export function getConfigSections(config: string, options: GetConfigSectionsOptions): string {
+  return rt.callJson(getConfigSectionsSpec, config, options);
+}
+
+/**
  * Arguments of {@link configSectionIsEmpty}.
  */
 export interface ConfigSectionIsEmptyOptions {
@@ -6464,6 +6501,7 @@ export const TYPED_FUNCTION_NAMES: readonly string[] = [
   "add_config_section",
   "remove_config_section",
   "get_config_section",
+  "get_config_sections",
   "config_section_is_empty",
   "list_config_sections",
   "remove_config_section_field",
