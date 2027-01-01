@@ -328,6 +328,17 @@ export const setDataSourceInput = z.strictObject({
   retentionLevel: z.string().optional(),
 });
 
+/** Input of `listDataSourceInterests`. */
+export const listDataSourceInterestsInput = z.strictObject({
+  config: z.string(),
+});
+
+/** Input of `getDataSourceInterest`. */
+export const getDataSourceInterestInput = z.strictObject({
+  config: z.string(),
+  code: z.string(),
+});
+
 /** Input of `addElement`. */
 export const addElementInput = z.strictObject({
   config: z.string(),
@@ -724,6 +735,28 @@ export const setGenericPlanInput = z.strictObject({
   config: z.string(),
   gplanCode: z.string(),
   gplanDesc: z.string(),
+});
+
+/** Input of `listRelationshipClasses`. */
+export const listRelationshipClassesInput = z.strictObject({
+  config: z.string(),
+});
+
+/** Input of `getRelationshipClass`. */
+export const getRelationshipClassInput = z.strictObject({
+  config: z.string(),
+  relationshipClass: z.string(),
+});
+
+/** Input of `listRelationshipTypes`. */
+export const listRelationshipTypesInput = z.strictObject({
+  config: z.string(),
+});
+
+/** Input of `getRelationshipType`. */
+export const getRelationshipTypeInput = z.strictObject({
+  config: z.string(),
+  relationshipType: z.string(),
 });
 
 /** Input of `addRule`. */

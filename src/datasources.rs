@@ -315,9 +315,52 @@ pub fn set_data_source(config_json: &str, params: SetDataSourceParams) -> Result
     Ok(config.to_string())
 }
 
+/// List all data source interests (stored CFG_DSRC_INTEREST rows) in config order
+///
+/// A row flags entities within `MAX_DEGREE` of the root that hold a record from
+/// the data source `DSRC_ID`, under the name `INTEREST_FLAG`.
+///
+/// # Errors
+/// - `JsonParse` if config_json is invalid
+/// - `MissingSection` if CFG_DSRC_INTEREST section doesn't exist
+pub fn list_data_source_interests(config_json: &str) -> Result<Vec<Value>> {
+    let config: Value =
+        serde_json::from_str(config_json).map_err(|e| SzConfigError::JsonParse(e.to_string()))?;
+    config["G2_CONFIG"]["CFG_DSRC_INTEREST"]
+        .as_array()
+        .cloned()
+        .ok_or_else(|| SzConfigError::MissingSection("CFG_DSRC_INTEREST".to_string()))
+}
+
+/// Get the interests of one data source (its stored CFG_DSRC_INTEREST rows)
+///
+/// A data source may have several rows, one per degree and flag.
+///
+/// # Arguments
+/// * `config_json` - JSON configuration string
+/// * `code` - Data source code (case-insensitive)
+///
+/// # Errors
+/// - `JsonParse` if config_json is invalid
+/// - `MissingSection` if CFG_DSRC or CFG_DSRC_INTEREST section doesn't exist
+/// - `NotFound` if the data source doesn't exist or has no interest rows
+pub fn get_data_source_interest(config_json: &str, code: &str) -> Result<Vec<Value>> {
+    let dsrc_id = get_data_source(config_json, code)?["DSRC_ID"].as_i64();
+    let mut rows = list_data_source_interests(config_json)?;
+    rows.retain(|row| dsrc_id.is_some() && row["DSRC_ID"].as_i64() == dsrc_id);
+    if rows.is_empty() {
+        return Err(SzConfigError::NotFound(format!(
+            "Data source interest not found: {}",
+            code.to_uppercase()
+        )));
+    }
+    Ok(rows)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::error::SzErrorKind;
 
     const DSRC_KEYS: [&str; 4] = ["DSRC_ID", "DSRC_CODE", "DSRC_DESC", "RETENTION_LEVEL"];
 
@@ -434,5 +477,30 @@ mod tests {
         let value: Value = serde_json::from_str(&modified).unwrap();
         let dsrc = &value["G2_CONFIG"]["CFG_DSRC"][0];
         assert_eq!(dsrc["DSRC_ID"], json!(1000));
+    }
+
+    const INTERESTS: &str = r#"{"G2_CONFIG":{
+        "CFG_DSRC":[{"DSRC_ID":1,"DSRC_CODE":"TEST"},{"DSRC_ID":5,"DSRC_CODE":"WATCH"},
+                    {"DSRC_ID":7,"DSRC_CODE":"PLAIN"}],
+        "CFG_DSRC_INTEREST":[{"DSRC_ID":1,"MAX_DEGREE":1,"INTEREST_FLAG":"OTHER"},
+                             {"DSRC_ID":5,"MAX_DEGREE":2,"INTEREST_FLAG":"NEAR"},
+                             {"DSRC_ID":5,"MAX_DEGREE":3,"INTEREST_FLAG":"FAR"}]}}"#;
+
+    #[test]
+    fn test_get_data_source_interest_returns_only_that_source() {
+        assert_eq!(list_data_source_interests(INTERESTS).unwrap().len(), 3);
+        assert_eq!(
+            get_data_source_interest(INTERESTS, "watch").unwrap(),
+            vec![
+                json!({"DSRC_ID": 5, "MAX_DEGREE": 2, "INTEREST_FLAG": "NEAR"}),
+                json!({"DSRC_ID": 5, "MAX_DEGREE": 3, "INTEREST_FLAG": "FAR"}),
+            ]
+        );
+    }
+
+    #[test]
+    fn test_get_data_source_interest_without_rows_is_not_found() {
+        let err = get_data_source_interest(INTERESTS, "PLAIN").unwrap_err();
+        assert_eq!(err.kind(), SzErrorKind::NotFound);
     }
 }

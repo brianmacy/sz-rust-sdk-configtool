@@ -1,0 +1,41 @@
+# CFG_RCLASS, CFG_RTYPE — relationship classes and types. Root module: src/relationships.rs (4 pub fns, all here).
+group: relationships
+
+functions:
+  - name: list_relationship_classes
+    doc: List all raw CFG_RCLASS rows sorted by RCLASS_ID.
+    rust: relationships::list_relationship_classes
+    c_symbol: SzConfigTool_listRelationshipClasses
+    args: []
+    returns: json
+    errors: [JSON_PARSE, MISSING_SECTION]
+
+  - name: get_relationship_class
+    doc: Get one raw CFG_RCLASS row by id or code.
+    rust: relationships::get_relationship_class
+    c_symbol: SzConfigTool_getRelationshipClass
+    args:
+      - name: relationship_class
+        type: str
+        semantics: Integer string (after trim) = RCLASS_ID; otherwise a code, trimmed and uppercased.
+    returns: json
+    errors: [JSON_PARSE, MISSING_SECTION, NOT_FOUND]
+
+  - name: list_relationship_types
+    doc: List all raw CFG_RTYPE rows sorted by RTYPE_ID.
+    rust: relationships::list_relationship_types
+    c_symbol: SzConfigTool_listRelationshipTypes
+    args: []
+    returns: json
+    errors: [JSON_PARSE, MISSING_SECTION]
+
+  - name: get_relationship_type
+    doc: Get one raw CFG_RTYPE row by id or code.
+    rust: relationships::get_relationship_type
+    c_symbol: SzConfigTool_getRelationshipType
+    args:
+      - name: relationship_type
+        type: str
+        semantics: Integer string (after trim) = RTYPE_ID; otherwise a code, trimmed and uppercased.
+    returns: json
+    errors: [JSON_PARSE, MISSING_SECTION, NOT_FOUND]

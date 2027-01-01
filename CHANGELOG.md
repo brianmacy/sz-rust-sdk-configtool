@@ -12,6 +12,12 @@ and the Rust API is additive only within `4.x` (README, "Versioning").
 
 ### Added
 
+- List and get functions for three sections that had none, returning the stored rows:
+  `relationships::list_relationship_classes` / `get_relationship_class` (CFG_RCLASS),
+  `relationships::list_relationship_types` / `get_relationship_type` (CFG_RTYPE) and
+  `datasources::list_data_source_interests` / `get_data_source_interest` (CFG_DSRC_INTEREST).
+  Available in `invoke`, every binding and as six new typed C exports
+  (`SzConfigTool_listRelationshipClasses`, ...); `SZCONFIGTOOL_ABI_VERSION` stays 2.
 - Feature family (`CFG_FTYPE.FTYPE_FAMILY`): `add_feature` and `set_feature` take an optional
   `family`, in the Rust API, the command processor, the C ABI JSON and every binding. The code is
   trimmed and uppercased. In `set_feature` a blank value takes the feature out of its family.

@@ -1824,6 +1824,48 @@
       "status": "implemented"
     },
     {
+      "name": "list_data_source_interests",
+      "group": "datasources",
+      "doc": "List all raw CFG_DSRC_INTEREST rows in config order.",
+      "rust": "datasources::list_data_source_interests",
+      "c_symbol": "SzConfigTool_listDataSourceInterests",
+      "args": [],
+      "returns": "json",
+      "errors": [
+        "JSON_PARSE",
+        "MISSING_SECTION"
+      ],
+      "notes": "Rows carry DSRC_ID, MAX_DEGREE and INTEREST_FLAG. The template has the section with no rows, so it yields [].",
+      "status": "implemented"
+    },
+    {
+      "name": "get_data_source_interest",
+      "group": "datasources",
+      "doc": "Get the raw CFG_DSRC_INTEREST rows of one data source.",
+      "rust": "datasources::get_data_source_interest",
+      "c_symbol": "SzConfigTool_getDataSourceInterest",
+      "args": [
+        {
+          "name": "code",
+          "type": "str",
+          "optional": false,
+          "tristate": false,
+          "required": false,
+          "semantics": "Data source code, uppercased before lookup.",
+          "positional": false,
+          "owned": false
+        }
+      ],
+      "returns": "json",
+      "errors": [
+        "JSON_PARSE",
+        "MISSING_SECTION",
+        "NOT_FOUND"
+      ],
+      "notes": "Result is an ARRAY: a data source may have several rows, one per degree and flag. NOT_FOUND when the data source does not exist or has no rows.",
+      "status": "implemented"
+    },
+    {
       "name": "add_element",
       "group": "elements",
       "doc": "Add an element (CFG_FELEM row).",
@@ -4162,6 +4204,86 @@
       ],
       "notes": "Returns (config, {plan_id, was_created}). Existing code: only GPLAN_DESC is replaced (other keys kept), was_created false. New code: a row with GPLAN_ID = max + 1 is appended, was_created true; an absent CFG_GPLAN section is MISSING_SECTION on this create path.",
       "c_notes": "C-EXPORT DELTA: SzConfigTool_setGenericPlan DROPS plan_id and was_created and reports library errors with returnCode -5 and no reason code.",
+      "status": "implemented"
+    },
+    {
+      "name": "list_relationship_classes",
+      "group": "relationships",
+      "doc": "List all raw CFG_RCLASS rows sorted by RCLASS_ID.",
+      "rust": "relationships::list_relationship_classes",
+      "c_symbol": "SzConfigTool_listRelationshipClasses",
+      "args": [],
+      "returns": "json",
+      "errors": [
+        "JSON_PARSE",
+        "MISSING_SECTION"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "get_relationship_class",
+      "group": "relationships",
+      "doc": "Get one raw CFG_RCLASS row by id or code.",
+      "rust": "relationships::get_relationship_class",
+      "c_symbol": "SzConfigTool_getRelationshipClass",
+      "args": [
+        {
+          "name": "relationship_class",
+          "type": "str",
+          "optional": false,
+          "tristate": false,
+          "required": false,
+          "semantics": "Integer string (after trim) = RCLASS_ID; otherwise a code, trimmed and uppercased.",
+          "positional": false,
+          "owned": false
+        }
+      ],
+      "returns": "json",
+      "errors": [
+        "JSON_PARSE",
+        "MISSING_SECTION",
+        "NOT_FOUND"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "list_relationship_types",
+      "group": "relationships",
+      "doc": "List all raw CFG_RTYPE rows sorted by RTYPE_ID.",
+      "rust": "relationships::list_relationship_types",
+      "c_symbol": "SzConfigTool_listRelationshipTypes",
+      "args": [],
+      "returns": "json",
+      "errors": [
+        "JSON_PARSE",
+        "MISSING_SECTION"
+      ],
+      "status": "implemented"
+    },
+    {
+      "name": "get_relationship_type",
+      "group": "relationships",
+      "doc": "Get one raw CFG_RTYPE row by id or code.",
+      "rust": "relationships::get_relationship_type",
+      "c_symbol": "SzConfigTool_getRelationshipType",
+      "args": [
+        {
+          "name": "relationship_type",
+          "type": "str",
+          "optional": false,
+          "tristate": false,
+          "required": false,
+          "semantics": "Integer string (after trim) = RTYPE_ID; otherwise a code, trimmed and uppercased.",
+          "positional": false,
+          "owned": false
+        }
+      ],
+      "returns": "json",
+      "errors": [
+        "JSON_PARSE",
+        "MISSING_SECTION",
+        "NOT_FOUND"
+      ],
       "status": "implemented"
     },
     {

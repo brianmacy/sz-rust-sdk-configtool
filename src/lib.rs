@@ -92,6 +92,7 @@ pub mod config_sections;
 pub mod export;
 pub mod fragments;
 pub mod generic_plans;
+pub mod relationships;
 pub mod rules;
 pub mod search_profiles;
 pub mod settings;

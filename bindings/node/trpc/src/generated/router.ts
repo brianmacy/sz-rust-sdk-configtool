@@ -617,6 +617,25 @@ export const configToolRouter = t.router({
       }),
     ),
   /**
+   * List all raw CFG_DSRC_INTEREST rows in config order.
+   */
+  listDataSourceInterests: t.procedure
+    .input(schemas.listDataSourceInterestsInput)
+    .query(({ input }) =>
+      szCall(() => api.listDataSourceInterests(input.config)),
+    ),
+  /**
+   * Get the raw CFG_DSRC_INTEREST rows of one data source.
+   */
+  getDataSourceInterest: t.procedure
+    .input(schemas.getDataSourceInterestInput)
+    .query(({ input }) =>
+      szCall(() => {
+        const { config, ...options } = input;
+        return api.getDataSourceInterest(config, options);
+      }),
+    ),
+  /**
    * Add an element (CFG_FELEM row).
    */
   addElement: t.procedure
@@ -1379,6 +1398,44 @@ export const configToolRouter = t.router({
       szCall(() => {
         const { config, ...options } = input;
         return api.setGenericPlanResult(config, options);
+      }),
+    ),
+  /**
+   * List all raw CFG_RCLASS rows sorted by RCLASS_ID.
+   */
+  listRelationshipClasses: t.procedure
+    .input(schemas.listRelationshipClassesInput)
+    .query(({ input }) =>
+      szCall(() => api.listRelationshipClasses(input.config)),
+    ),
+  /**
+   * Get one raw CFG_RCLASS row by id or code.
+   */
+  getRelationshipClass: t.procedure
+    .input(schemas.getRelationshipClassInput)
+    .query(({ input }) =>
+      szCall(() => {
+        const { config, ...options } = input;
+        return api.getRelationshipClass(config, options);
+      }),
+    ),
+  /**
+   * List all raw CFG_RTYPE rows sorted by RTYPE_ID.
+   */
+  listRelationshipTypes: t.procedure
+    .input(schemas.listRelationshipTypesInput)
+    .query(({ input }) =>
+      szCall(() => api.listRelationshipTypes(input.config)),
+    ),
+  /**
+   * Get one raw CFG_RTYPE row by id or code.
+   */
+  getRelationshipType: t.procedure
+    .input(schemas.getRelationshipTypeInput)
+    .query(({ input }) =>
+      szCall(() => {
+        const { config, ...options } = input;
+        return api.getRelationshipType(config, options);
       }),
     ),
   /**

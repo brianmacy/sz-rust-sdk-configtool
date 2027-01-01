@@ -134,6 +134,30 @@ fn boundaries() -> Vec<Boundary> {
             args: &[CFG, ("code", true)],
         },
         Boundary {
+            call: |a| SzConfigTool_listRelationshipClasses(a[0]),
+            args: &[CFG],
+        },
+        Boundary {
+            call: |a| SzConfigTool_getRelationshipClass(a[0], a[1]),
+            args: &[CFG, ("relationship_class", true)],
+        },
+        Boundary {
+            call: |a| SzConfigTool_listRelationshipTypes(a[0]),
+            args: &[CFG],
+        },
+        Boundary {
+            call: |a| SzConfigTool_getRelationshipType(a[0], a[1]),
+            args: &[CFG, ("relationship_type", true)],
+        },
+        Boundary {
+            call: |a| SzConfigTool_listDataSourceInterests(a[0]),
+            args: &[CFG],
+        },
+        Boundary {
+            call: |a| SzConfigTool_getDataSourceInterest(a[0], a[1]),
+            args: &[CFG, ("code", true)],
+        },
+        Boundary {
             call: |a| SzConfigTool_setDataSource(a[0], a[1], a[2]),
             args: &[CFG, ("code", true), ("updates_json", true)],
         },
@@ -390,6 +414,49 @@ fn test_get_data_source() {
     err(
         SzConfigTool_getDataSource(config.as_ptr(), nope.as_ptr()),
         -5,
+    );
+}
+
+#[test]
+fn test_relationship_and_interest_reads() {
+    let config = cs(&template());
+    let classes = ok(SzConfigTool_listRelationshipClasses(config.as_ptr()));
+    assert!(classes.contains("IS_DISCLOSED"), "{classes}");
+    let types = ok(SzConfigTool_listRelationshipTypes(config.as_ptr()));
+    assert!(types.contains("BREAK_RES"), "{types}");
+    let interests = ok(SzConfigTool_listDataSourceInterests(config.as_ptr()));
+    assert_eq!(interests, "[]");
+
+    let code = cs("disclosed");
+    let class = ok(SzConfigTool_getRelationshipClass(
+        config.as_ptr(),
+        code.as_ptr(),
+    ));
+    assert!(class.contains(r#""RCLASS_ID":2"#), "{class}");
+    let rtype = ok(SzConfigTool_getRelationshipType(
+        config.as_ptr(),
+        code.as_ptr(),
+    ));
+    assert!(rtype.contains(r#""RTYPE_ID":11"#), "{rtype}");
+
+    let test = cs("TEST");
+    err(
+        SzConfigTool_getDataSourceInterest(config.as_ptr(), test.as_ptr()),
+        -2,
+    );
+    assert_eq!(last_reason().as_deref(), Some("NOT_FOUND"));
+
+    let config = cs(
+        r#"{"G2_CONFIG":{"CFG_DSRC":[{"DSRC_ID":1,"DSRC_CODE":"TEST"},{"DSRC_ID":5,"DSRC_CODE":"WATCH"}],"CFG_DSRC_INTEREST":[{"DSRC_ID":1,"MAX_DEGREE":1,"INTEREST_FLAG":"OTHER"},{"DSRC_ID":5,"MAX_DEGREE":2,"INTEREST_FLAG":"NEAR"}]}}"#,
+    );
+    let watch = cs("watch");
+    let rows = ok(SzConfigTool_getDataSourceInterest(
+        config.as_ptr(),
+        watch.as_ptr(),
+    ));
+    assert_eq!(
+        rows,
+        r#"[{"DSRC_ID":5,"MAX_DEGREE":2,"INTEREST_FLAG":"NEAR"}]"#
     );
 }
 

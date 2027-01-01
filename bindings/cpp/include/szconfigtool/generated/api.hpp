@@ -1345,6 +1345,34 @@ struct SetDataSourceOptions {
     return std::move(sz_env.config);
 }
 
+/// @brief List all raw CFG_DSRC_INTEREST rows in config order.
+///
+/// Rows carry DSRC_ID, MAX_DEGREE and INTEREST_FLAG. The template has the section with no rows, so it yields [].
+///
+/// @param config_json Configuration JSON (opaque; passed byte-exact).
+/// @return The result as JSON text.
+/// @throws SzConfigToolException Library reason codes: JSON_PARSE, MISSING_SECTION.
+[[nodiscard]] inline std::string ListDataSourceInterests(const std::string& config_json) {
+    detail::ArgsWriter sz_args;
+    auto sz_env = detail::Call("list_data_source_interests", config_json, sz_args.Finish(), ResultKind::Json);
+    return std::move(sz_env.result);
+}
+
+/// @brief Get the raw CFG_DSRC_INTEREST rows of one data source.
+///
+/// Result is an ARRAY: a data source may have several rows, one per degree and flag. NOT_FOUND when the data source does not exist or has no rows.
+///
+/// @param config_json Configuration JSON (opaque; passed byte-exact).
+/// @param code Wire arg `code` (str). Data source code, uppercased before lookup.
+/// @return The result as JSON text.
+/// @throws SzConfigToolException Library reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND.
+[[nodiscard]] inline std::string GetDataSourceInterest(const std::string& config_json, std::string_view code) {
+    detail::ArgsWriter sz_args;
+    sz_args.Str("code", code);
+    auto sz_env = detail::Call("get_data_source_interest", config_json, sz_args.Finish(), ResultKind::Json);
+    return std::move(sz_env.result);
+}
+
 /// Optional arguments of AddElement(); omitted fields are not sent.
 struct AddElementOptions {
     /// Wire arg `description` (str). FELEM_DESC, stored verbatim; absent defaults to the uppercased code.
@@ -3012,6 +3040,54 @@ struct SetGenericPlanRecord {
     auto sz_env = detail::Call("set_generic_plan", config_json, sz_args.Finish(), ResultKind::ConfigAndJson);
     const detail::Record sz_rec(std::move(sz_env.result));
     return SetGenericPlanRecord{.plan_id = sz_rec.Member("plan_id"), .was_created = sz_rec.Member("was_created")};
+}
+
+/// @brief List all raw CFG_RCLASS rows sorted by RCLASS_ID.
+///
+/// @param config_json Configuration JSON (opaque; passed byte-exact).
+/// @return The result as JSON text.
+/// @throws SzConfigToolException Library reason codes: JSON_PARSE, MISSING_SECTION.
+[[nodiscard]] inline std::string ListRelationshipClasses(const std::string& config_json) {
+    detail::ArgsWriter sz_args;
+    auto sz_env = detail::Call("list_relationship_classes", config_json, sz_args.Finish(), ResultKind::Json);
+    return std::move(sz_env.result);
+}
+
+/// @brief Get one raw CFG_RCLASS row by id or code.
+///
+/// @param config_json Configuration JSON (opaque; passed byte-exact).
+/// @param relationship_class Wire arg `relationship_class` (str). Integer string (after trim) = RCLASS_ID; otherwise a code, trimmed and uppercased.
+/// @return The result as JSON text.
+/// @throws SzConfigToolException Library reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND.
+[[nodiscard]] inline std::string GetRelationshipClass(const std::string& config_json, std::string_view relationship_class) {
+    detail::ArgsWriter sz_args;
+    sz_args.Str("relationship_class", relationship_class);
+    auto sz_env = detail::Call("get_relationship_class", config_json, sz_args.Finish(), ResultKind::Json);
+    return std::move(sz_env.result);
+}
+
+/// @brief List all raw CFG_RTYPE rows sorted by RTYPE_ID.
+///
+/// @param config_json Configuration JSON (opaque; passed byte-exact).
+/// @return The result as JSON text.
+/// @throws SzConfigToolException Library reason codes: JSON_PARSE, MISSING_SECTION.
+[[nodiscard]] inline std::string ListRelationshipTypes(const std::string& config_json) {
+    detail::ArgsWriter sz_args;
+    auto sz_env = detail::Call("list_relationship_types", config_json, sz_args.Finish(), ResultKind::Json);
+    return std::move(sz_env.result);
+}
+
+/// @brief Get one raw CFG_RTYPE row by id or code.
+///
+/// @param config_json Configuration JSON (opaque; passed byte-exact).
+/// @param relationship_type Wire arg `relationship_type` (str). Integer string (after trim) = RTYPE_ID; otherwise a code, trimmed and uppercased.
+/// @return The result as JSON text.
+/// @throws SzConfigToolException Library reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND.
+[[nodiscard]] inline std::string GetRelationshipType(const std::string& config_json, std::string_view relationship_type) {
+    detail::ArgsWriter sz_args;
+    sz_args.Str("relationship_type", relationship_type);
+    auto sz_env = detail::Call("get_relationship_type", config_json, sz_args.Finish(), ResultKind::Json);
+    return std::move(sz_env.result);
 }
 
 /// @brief Add an entity resolution rule (CFG_ERRULE row), returning the assigned ERRULE_ID.
