@@ -30,6 +30,8 @@ pub struct AddFeatureParams<'a> {
     /// Caller-supplied `FTYPE_ID`. `None`/non-positive auto-assigns at the
     /// user-range floor of 1000; `Some(id > 0)` is honoured unless already taken.
     pub id: Option<i64>,
+    /// Feature family code (`FTYPE_FAMILY`), trimmed and uppercased. `None` or blank: no family.
+    pub family: Option<&'a str>,
 }
 
 impl<'a> AddFeatureParams<'a> {
@@ -44,6 +46,12 @@ impl<'a> AddFeatureParams<'a> {
     /// Request a specific `FTYPE_ID` for the new feature.
     pub fn with_id(mut self, id: i64) -> Self {
         self.id = Some(id);
+        self
+    }
+
+    /// Put the feature in a family; a blank code means no family.
+    pub fn with_family(mut self, family: &'a str) -> Self {
+        self.family = Some(family);
         self
     }
 }
@@ -86,6 +94,7 @@ impl<'a> TryFrom<&'a Value> for AddFeatureParams<'a> {
             version: json.get("version").and_then(|v| v.as_i64()),
             rtype_id: json.get("rtypeId").and_then(|v| v.as_i64()),
             id: json.get("id").and_then(|v| v.as_i64()),
+            family: json.get("family").and_then(|v| v.as_str()),
         })
     }
 }
@@ -103,6 +112,8 @@ pub struct SetFeatureParams<'a> {
     pub class: Option<&'a str>,
     pub version: Option<i64>,
     pub rtype_id: Option<i64>,
+    /// Feature family code (`FTYPE_FAMILY`), trimmed and uppercased. Blank takes the feature out of its family.
+    pub family: Option<&'a str>,
 }
 
 impl<'a> SetFeatureParams<'a> {
@@ -111,6 +122,12 @@ impl<'a> SetFeatureParams<'a> {
             feature,
             ..Default::default()
         }
+    }
+
+    /// Put the feature in a family; a blank code means out of any family.
+    pub fn with_family(mut self, family: &'a str) -> Self {
+        self.family = Some(family);
+        self
     }
 }
 
@@ -134,6 +151,7 @@ impl<'a> TryFrom<&'a Value> for SetFeatureParams<'a> {
             class: json.get("class").and_then(|v| v.as_str()),
             version: json.get("version").and_then(|v| v.as_i64()),
             rtype_id: json.get("rtypeId").and_then(|v| v.as_i64()),
+            family: json.get("family").and_then(|v| v.as_str()),
         })
     }
 }
@@ -550,6 +568,7 @@ pub fn add_feature(config_json: &str, params: AddFeatureParams) -> Result<String
         persist_history: history_val.to_string(),
         version: params.version.unwrap_or(1),
         rtype_id: params.rtype_id.unwrap_or(0),
+        ftype_family: params.family.and_then(normalize_family),
     };
     let ftype_record = crate::helpers::row_value(&ftype_row);
 
@@ -1087,6 +1106,20 @@ pub fn set_feature(config_json: &str, params: SetFeatureParams) -> Result<String
         changes_made = true;
     }
 
+    if let Some(val) = params.family {
+        let family = normalize_family(val);
+        let unchanged = match &ftype["FTYPE_FAMILY"] {
+            Value::Null => family.is_none(),
+            stored => stored
+                .as_str()
+                .is_some_and(|code| normalize_family(code) == family),
+        };
+        if !unchanged {
+            ftype["FTYPE_FAMILY"] = json!(family);
+            changes_made = true;
+        }
+    }
+
     // Parse and set behavior (FTYPE_FREQ, FTYPE_EXCL, FTYPE_STAB)
     if let Some(behavior_code) = params.behavior {
         let (frequency, exclusivity, stability) = parse_behavior_code(behavior_code)?;
@@ -1132,6 +1165,12 @@ pub fn set_feature(config_json: &str, params: SetFeatureParams) -> Result<String
     }
 
     Ok(config.to_string())
+}
+
+/// The stored form of a feature family code: trimmed and uppercased, `None` when blank.
+fn normalize_family(value: &str) -> Option<String> {
+    let family = value.trim().to_uppercase();
+    (!family.is_empty()).then_some(family)
 }
 
 /// Validate value is in domain and normalize to proper case
@@ -1312,7 +1351,7 @@ fn feature_json(config: &Value, ftype: &Value) -> Value {
     element_list.sort_by_key(|(order, _)| *order);
     let element_list: Vec<Value> = element_list.into_iter().map(|(_, v)| v).collect();
 
-    json!({
+    let mut feature = json!({
         "id": ftype_id,
         "feature": ftype["FTYPE_CODE"].as_str().unwrap_or(""),
         "class": class_name,
@@ -1325,7 +1364,12 @@ fn feature_json(config: &Value, ftype: &Value) -> Value {
         "matchKey": ftype["SHOW_IN_MATCH_KEY"].as_str().unwrap_or(""),
         "version": ftype["VERSION"].as_i64().unwrap_or(0),
         "elementList": element_list
-    })
+    });
+    // only when set, so the view of a configuration without families is unchanged
+    if let Some(family) = ftype["FTYPE_FAMILY"].as_str().and_then(normalize_family) {
+        feature["family"] = json!(family);
+    }
+    feature
 }
 
 fn lookup_feature_id(config: &Value, feature_code: &str) -> Result<i64> {

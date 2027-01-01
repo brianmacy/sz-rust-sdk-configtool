@@ -463,7 +463,7 @@ fn test_add_feature_with_every_option() {
         "class":"OTHER","behavior":"FM","candidates":"No","anonymize":"No",
         "derived":"No","history":"No","matchkey":"Yes",
         "standardize":"PARSE_NAME","expression":"EXPRESS_BOM","comparison":"STR_COMP",
-        "version":2,"rtype_id":0,"id":2001}"#);
+        "version":2,"rtype_id":0,"id":2001,"family":"contact"}"#);
     let out = ok(SzConfigTool_addFeature(
         config.as_ptr(),
         code.as_ptr(),
@@ -471,6 +471,7 @@ fn test_add_feature_with_every_option() {
     ));
     let row = feature_row(&out, "COV_FEAT_A").expect("feature added");
     assert_eq!(row["FTYPE_ID"], 2001);
+    assert_eq!(row["FTYPE_FAMILY"], "CONTACT");
 }
 
 #[test]
@@ -535,14 +536,16 @@ fn test_set_feature() {
     let code = cs("NAME");
     let full = cs(
         r#"{"candidates":"Yes","anonymize":"No","derived":"No","history":"Yes",
-        "matchkey":"Yes","behavior":"NAME","class":"NAME","version":3,"rtypeId":0}"#,
+        "matchkey":"Yes","behavior":"NAME","class":"NAME","version":3,"rtypeId":0,"family":"contact"}"#,
     );
     let out = ok(SzConfigTool_setFeature(
         config.as_ptr(),
         code.as_ptr(),
         full.as_ptr(),
     ));
-    assert_eq!(feature_row(&out, "NAME").unwrap()["FTYPE_EXCL"], "No");
+    let row = feature_row(&out, "NAME").unwrap();
+    assert_eq!(row["FTYPE_EXCL"], "No");
+    assert_eq!(row["FTYPE_FAMILY"], "CONTACT");
     let alt = cs(r#"{"matchKey":"No","RTYPE_ID":0}"#);
     ok(SzConfigTool_setFeature(
         config.as_ptr(),

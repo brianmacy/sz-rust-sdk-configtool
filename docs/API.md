@@ -103,7 +103,7 @@ Main error enum with 9 variants:
 
 **Key Structs:**
 - `AddFeatureParams` - Fields: feature, element_list, class, behavior, etc.
-- `SetFeatureParams` ⭐ - Fields: feature, candidates, anonymize, derived, history, matchkey, behavior, class, version, rtype_id
+- `SetFeatureParams` ⭐ - Fields: feature, candidates, anonymize, derived, history, matchkey, behavior, class, version, rtype_id, family
 - `AddFeatureComparisonParams` ⭐ - Fields: feature_code, element_code, exec_order, display_level, display_delim, derived
 
 **Validations (Session 98):**

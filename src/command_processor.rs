@@ -314,6 +314,7 @@ fn execute_command(config: &str, cmd: &str, params: &Value) -> Result<String> {
                     version: params.get("version").and_then(|v| v.as_i64()),
                     rtype_id: params.get("rtypeId").and_then(|v| v.as_i64()),
                     id: params.get("id").and_then(|v| v.as_i64()),
+                    family: get_opt_str_param(params, "family"),
                 },
             )
         }
@@ -334,6 +335,7 @@ fn execute_command(config: &str, cmd: &str, params: &Value) -> Result<String> {
                     class: get_opt_str_param(params, "class"),
                     version: params.get("version").and_then(|v| v.as_i64()),
                     rtype_id: params.get("rtypeId").and_then(|v| v.as_i64()),
+                    family: get_opt_str_param(params, "family"),
                 },
             )
         }
@@ -1210,7 +1212,8 @@ save
                     "comparison": "",
                     "version": 2,
                     "rtypeId": 0,
-                    "id": 9003
+                    "id": 9003,
+                    "family": "contact"
                 }),
             )
             .unwrap(),
@@ -1221,6 +1224,7 @@ save
             .unwrap();
         assert_eq!(feat["FTYPE_ID"], 9003);
         assert_eq!(feat["VERSION"], 2);
+        assert_eq!(feat["FTYPE_FAMILY"], "CONTACT");
 
         let out = parsed(
             &run(
@@ -1235,7 +1239,8 @@ save
                     "behavior": "NAME",
                     "class": "NAME",
                     "version": 3,
-                    "rtypeId": 0
+                    "rtypeId": 0,
+                    "family": "contact"
                 }),
             )
             .unwrap(),
@@ -1246,6 +1251,7 @@ save
             .unwrap();
         assert_eq!(name["USED_FOR_CAND"], "No");
         assert_eq!(name["VERSION"], 3);
+        assert_eq!(name["FTYPE_FAMILY"], "CONTACT");
     }
 
     #[test]

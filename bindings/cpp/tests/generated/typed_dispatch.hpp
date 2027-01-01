@@ -424,7 +424,7 @@ inline const std::map<std::string, TypedCall>& TypedFunctions() {
         return Outcome::FromJson(szconfigtool::RenderConfig(config, args.Int("indent")));
     }},
     {"add_feature", [](const std::string& config, const TestArgs& args) -> Outcome {
-        args.CheckKnown({"feature", "element_list", "class", "behavior", "candidates", "anonymize", "derived", "history", "matchkey", "standardize", "expression", "comparison", "version", "rtype_id", "id"});
+        args.CheckKnown({"feature", "element_list", "class", "behavior", "candidates", "anonymize", "derived", "history", "matchkey", "standardize", "expression", "comparison", "version", "rtype_id", "id", "family"});
         szconfigtool::AddFeatureOptions options;
         if (args.Has("class")) {
             options.class_ = args.Str("class");
@@ -465,6 +465,9 @@ inline const std::map<std::string, TypedCall>& TypedFunctions() {
         if (args.Has("id")) {
             options.id = args.Int("id");
         }
+        if (args.Has("family")) {
+            options.family = args.Str("family");
+        }
         return Outcome::FromConfig(szconfigtool::AddFeature(config, args.Str("feature"), args.Json("element_list"), options));
     }},
     {"delete_feature", [](const std::string& config, const TestArgs& args) -> Outcome {
@@ -480,7 +483,7 @@ inline const std::map<std::string, TypedCall>& TypedFunctions() {
         return Outcome::FromJson(szconfigtool::ListFeatures(config));
     }},
     {"set_feature", [](const std::string& config, const TestArgs& args) -> Outcome {
-        args.CheckKnown({"feature", "candidates", "anonymize", "derived", "history", "matchkey", "behavior", "class", "version", "rtype_id"});
+        args.CheckKnown({"feature", "candidates", "anonymize", "derived", "history", "matchkey", "behavior", "class", "version", "rtype_id", "family"});
         szconfigtool::SetFeatureOptions options;
         if (args.Has("candidates")) {
             options.candidates = args.Str("candidates");
@@ -508,6 +511,9 @@ inline const std::map<std::string, TypedCall>& TypedFunctions() {
         }
         if (args.Has("rtype_id")) {
             options.rtype_id = args.Int("rtype_id");
+        }
+        if (args.Has("family")) {
+            options.family = args.Str("family");
         }
         return Outcome::FromConfig(szconfigtool::SetFeature(config, args.Str("feature"), options));
     }},

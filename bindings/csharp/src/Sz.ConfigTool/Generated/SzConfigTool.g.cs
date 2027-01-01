@@ -1392,13 +1392,14 @@ namespace Sz.ConfigTool
         /// <param name="version">Optional; null omits it. Library default when omitted: 1. Stored verbatim in VERSION.</param>
         /// <param name="rtypeId">Optional; null omits it. Library default when omitted: 0. Stored verbatim in RTYPE_ID; not validated against CFG_RTYPE.</param>
         /// <param name="id">Optional; null omits it. Requested FTYPE_ID. Absent OR &lt;= 0 means auto-allocate (max existing + 1, floor 1000). A taken id &gt; 0 is ALREADY_EXISTS.</param>
+        /// <param name="family">Optional; null omits it. FTYPE_FAMILY; free-form code, trimmed and uppercased. Absent or blank means no family, and then no FTYPE_FAMILY key is written.</param>
         /// <returns>The modified configuration JSON.</returns>
         /// <remarks>
         /// Validation order: CFG_FTYPE section, duplicate code, element_list shape, candidates/anonymize/derived/history/matchkey domains, id, behavior, class, function codes, expressed/compared counts, then per-element (display level, derived). The input config is never modified on error.
         /// Wire name: <c>add_feature</c>.
         /// </remarks>
         /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION, ALREADY_EXISTS, INVALID_INPUT, NOT_FOUND, INVALID_STRUCTURE (plus the universal wire errors).</exception>
-        public static string AddFeature(string configJson, string feature, string elementList, string? @class = null, string? behavior = null, string? candidates = null, string? anonymize = null, string? derived = null, string? history = null, string? matchkey = null, string? standardize = null, string? expression = null, string? comparison = null, long? version = null, long? rtypeId = null, long? id = null)
+        public static string AddFeature(string configJson, string feature, string elementList, string? @class = null, string? behavior = null, string? candidates = null, string? anonymize = null, string? derived = null, string? history = null, string? matchkey = null, string? standardize = null, string? expression = null, string? comparison = null, long? version = null, long? rtypeId = null, long? id = null, string? family = null)
         {
             var args = new ArgsWriter();
             args.Str("feature", feature, nameof(feature));
@@ -1416,6 +1417,7 @@ namespace Sz.ConfigTool
             args.OptInt("version", version);
             args.OptInt("rtype_id", rtypeId);
             args.OptInt("id", id);
+            args.OptStr("family", family);
             return NativeCall.Config("add_feature", configJson, args.ToJson());
         }
 
@@ -1440,7 +1442,7 @@ namespace Sz.ConfigTool
         /// <param name="feature">Integer string (after trim) = FTYPE_ID; otherwise a code, uppercased.</param>
         /// <returns>The result, as JSON text.</returns>
         /// <remarks>
-        /// Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are "" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
+        /// Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are "" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. `family` is present only when the feature has one. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
         /// Wire name: <c>get_feature</c>.
         /// </remarks>
         /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, NOT_FOUND (plus the universal wire errors).</exception>
@@ -1464,7 +1466,7 @@ namespace Sz.ConfigTool
             return NativeCall.Json("list_features", configJson, "{}");
         }
 
-        /// <summary>Update a feature's flags, behavior, class, version or RTYPE_ID.</summary>
+        /// <summary>Update a feature's flags, behavior, class, version, RTYPE_ID or family.</summary>
         /// <param name="configJson">The configuration JSON (opaque; passed byte-exact).</param>
         /// <param name="feature">Integer string (after trim) = FTYPE_ID; otherwise a code, uppercased. Unknown is NOT_FOUND.</param>
         /// <param name="candidates">Optional; null omits it. USED_FOR_CAND; case-insensitive Yes/No, normalized, else INVALID_INPUT.</param>
@@ -1476,13 +1478,14 @@ namespace Sz.ConfigTool
         /// <param name="class">Optional; null omits it. CFG_FCLASS code, case-insensitive; unknown is NOT_FOUND.</param>
         /// <param name="version">Optional; null omits it. Stored verbatim in VERSION.</param>
         /// <param name="rtypeId">Optional; null omits it. Stored verbatim in RTYPE_ID; not validated.</param>
+        /// <param name="family">Optional; null omits it. FTYPE_FAMILY; free-form code, trimmed and uppercased. A blank value takes the feature out of its family (stored as null).</param>
         /// <returns>The modified configuration JSON.</returns>
         /// <remarks>
         /// If no supplied value differs from the stored row (including when no update args are given) the call fails with INVALID_INPUT "No changes detected". The input config is never modified on error.
         /// Wire name: <c>set_feature</c>.
         /// </remarks>
         /// <exception cref="SzConfigToolException">Reason codes: JSON_PARSE, MISSING_SECTION, NOT_FOUND, INVALID_INPUT (plus the universal wire errors).</exception>
-        public static string SetFeature(string configJson, string feature, string? candidates = null, string? anonymize = null, string? derived = null, string? history = null, string? matchkey = null, string? behavior = null, string? @class = null, long? version = null, long? rtypeId = null)
+        public static string SetFeature(string configJson, string feature, string? candidates = null, string? anonymize = null, string? derived = null, string? history = null, string? matchkey = null, string? behavior = null, string? @class = null, long? version = null, long? rtypeId = null, string? family = null)
         {
             var args = new ArgsWriter();
             args.Str("feature", feature, nameof(feature));
@@ -1495,6 +1498,7 @@ namespace Sz.ConfigTool
             args.OptStr("class", @class);
             args.OptInt("version", version);
             args.OptInt("rtype_id", rtypeId);
+            args.OptStr("family", family);
             return NativeCall.Config("set_feature", configJson, args.ToJson());
         }
 

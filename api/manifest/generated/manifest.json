@@ -2448,6 +2448,16 @@
           "semantics": "Requested FTYPE_ID. Absent OR <= 0 means auto-allocate (max existing + 1, floor 1000). A taken id > 0 is ALREADY_EXISTS.",
           "positional": false,
           "owned": false
+        },
+        {
+          "name": "family",
+          "type": "str",
+          "optional": true,
+          "tristate": false,
+          "required": false,
+          "semantics": "FTYPE_FAMILY; free-form code, trimmed and uppercased. Absent or blank means no family, and then no FTYPE_FAMILY key is written.",
+          "positional": false,
+          "owned": false
         }
       ],
       "returns": "config",
@@ -2460,7 +2470,7 @@
         "INVALID_STRUCTURE"
       ],
       "notes": "Validation order: CFG_FTYPE section, duplicate code, element_list shape, candidates/anonymize/derived/history/matchkey domains, id, behavior, class, function codes, expressed/compared counts, then per-element (display level, derived). The input config is never modified on error.",
-      "c_notes": "C typed export SzConfigTool_addFeature takes the code positionally plus a feature JSON with keys elementList (or element_list), class, behavior, candidates, anonymize, derived, history, matchkey (or matchKey), standardize, expression, comparison, version, rtype_id (or rtypeId), id; non-string/non-int values are silently ignored. NON-STANDARD return codes: -3 for invalid feature JSON or a missing elementList, -4 C-string failure, -5 for EVERY library error (not -2).",
+      "c_notes": "C typed export SzConfigTool_addFeature takes the code positionally plus a feature JSON with keys elementList (or element_list), class, behavior, candidates, anonymize, derived, history, matchkey (or matchKey), standardize, expression, comparison, version, rtype_id (or rtypeId), id, family; non-string/non-int values are silently ignored. NON-STANDARD return codes: -3 for invalid feature JSON or a missing elementList, -4 C-string failure, -5 for EVERY library error (not -2).",
       "status": "implemented"
     },
     {
@@ -2514,7 +2524,7 @@
         "JSON_PARSE",
         "NOT_FOUND"
       ],
-      "notes": "Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = \"No\" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are \"\" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).",
+      "notes": "Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = \"No\" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are \"\" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. `family` is present only when the feature has one. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).",
       "status": "implemented"
     },
     {
@@ -2535,7 +2545,7 @@
     {
       "name": "set_feature",
       "group": "features",
-      "doc": "Update a feature's flags, behavior, class, version or RTYPE_ID.",
+      "doc": "Update a feature's flags, behavior, class, version, RTYPE_ID or family.",
       "rust": "features::set_feature",
       "rust_params_struct": "features::SetFeatureParams",
       "c_symbol": "SzConfigTool_setFeature",
@@ -2639,6 +2649,16 @@
           "semantics": "Stored verbatim in RTYPE_ID; not validated.",
           "positional": false,
           "owned": false
+        },
+        {
+          "name": "family",
+          "type": "str",
+          "optional": true,
+          "tristate": false,
+          "required": false,
+          "semantics": "FTYPE_FAMILY; free-form code, trimmed and uppercased. A blank value takes the feature out of its family (stored as null).",
+          "positional": false,
+          "owned": false
         }
       ],
       "returns": "config",
@@ -2649,7 +2669,7 @@
         "INVALID_INPUT"
       ],
       "notes": "If no supplied value differs from the stored row (including when no update args are given) the call fails with INVALID_INPUT \"No changes detected\". The input config is never modified on error.",
-      "c_notes": "C typed export takes an updates JSON with keys candidates, anonymize, derived, history, matchkey (or matchKey), behavior, class, version, rtypeId (or RTYPE_ID); mistyped values are silently ignored.",
+      "c_notes": "C typed export takes an updates JSON with keys candidates, anonymize, derived, history, matchkey (or matchKey), behavior, class, version, rtypeId (or RTYPE_ID), family; mistyped values, null included, are silently ignored (send \"\" to clear family).",
       "status": "implemented",
       "requires_options": true
     },
