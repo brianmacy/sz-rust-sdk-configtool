@@ -270,6 +270,12 @@ export const getConfigSectionInput = z.strictObject({
   filter: z.string().optional(),
 });
 
+/** Input of `getConfigSections`. */
+export const getConfigSectionsInput = z.strictObject({
+  config: z.string(),
+  sectionNames: z.array(z.string()),
+});
+
 /** Input of `configSectionIsEmpty`. */
 export const configSectionIsEmptyInput = z.strictObject({
   config: z.string(),

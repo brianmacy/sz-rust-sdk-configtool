@@ -2386,6 +2386,29 @@ public final class SzConfigTool {
     }
 
     /**
+     * Get several sections as stored, with one parse of the configuration.
+     *
+     * <p>Notes:
+     * Result is an object {section name: value as stored}. Unlike get_config_section, a null
+     * section stays null and a non-array section is not wrapped in an array. NOT_FOUND means
+     * the configuration has no G2_CONFIG object. Use this to read many sections:
+     * get_config_section parses the whole configuration on every call.
+     *
+     * <p>Wire name: {@code get_config_sections}; group: {@code config_sections}.
+     *
+     * @param configJson the configuration JSON document (opaque; never parsed here)
+     * @param sectionNames <code>section_names</code> (str_list) Names matched EXACTLY (case-sensitive), like
+     * get_config_section. An unknown name is NOT an error: it is left out of the result.
+     * @return the result as JSON text
+     * @throws SzConfigToolException library reason codes: JSON_PARSE, NOT_FOUND; plus the universal INVALID_INPUT / MISSING_FIELD / INTERNAL wire errors
+     */
+    public static String getConfigSections(String configJson, java.util.List<String> sectionNames) throws SzConfigToolException {
+        Args wire = new Args();
+        wire.strList("section_names", sectionNames);
+        return Invoker.json("get_config_sections", configJson, wire);
+    }
+
+    /**
      * Report whether a top-level section is empty (null or []).
      *
      * <p>Notes:

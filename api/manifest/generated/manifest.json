@@ -1538,6 +1538,32 @@
       "status": "implemented"
     },
     {
+      "name": "get_config_sections",
+      "group": "config_sections",
+      "doc": "Get several sections as stored, with one parse of the configuration.",
+      "rust": "config_sections::get_config_sections",
+      "c_symbol": null,
+      "args": [
+        {
+          "name": "section_names",
+          "type": "str_list",
+          "optional": false,
+          "tristate": false,
+          "required": false,
+          "semantics": "Names matched EXACTLY (case-sensitive), like get_config_section. An unknown name is NOT an error: it is left out of the result.",
+          "positional": false,
+          "owned": false
+        }
+      ],
+      "returns": "json",
+      "errors": [
+        "JSON_PARSE",
+        "NOT_FOUND"
+      ],
+      "notes": "Result is an object {section name: value as stored}. Unlike get_config_section, a null section stays null and a non-array section is not wrapped in an array. NOT_FOUND means the configuration has no G2_CONFIG object. Use this to read many sections: get_config_section parses the whole configuration on every call.",
+      "status": "implemented"
+    },
+    {
       "name": "config_section_is_empty",
       "group": "config_sections",
       "doc": "Report whether a top-level section is empty (null or []).",

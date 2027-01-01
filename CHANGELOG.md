@@ -12,6 +12,9 @@ and the Rust API is additive only within `4.x` (README, "Versioning").
 
 ### Added
 
+- `config_sections::get_config_sections`: read several sections, as stored, with one parse of the
+  configuration. `get_config_section` parses the whole configuration on every call, so loading every
+  section one by one costs one full parse per section. Available in `invoke` and every binding.
 - List and get functions for three sections that had none, returning the stored rows:
   `relationships::list_relationship_classes` / `get_relationship_class` (CFG_RCLASS),
   `relationships::list_relationship_types` / `get_relationship_type` (CFG_RTYPE) and

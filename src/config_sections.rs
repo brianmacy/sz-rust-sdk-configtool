@@ -6,7 +6,7 @@
 use crate::error::{Result, SzConfigError};
 use crate::filter::to_json_dumps_string;
 use serde::Serialize;
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 
 /// Outcome counts for [`add_config_section_field`].
 ///
@@ -202,6 +202,54 @@ pub fn get_config_section(
     };
 
     Ok(output_data)
+}
+
+/// Get several configuration sections with one parse of the configuration
+///
+/// [`get_config_section`] parses the whole configuration on every call. Use this
+/// function to read many sections, e.g. to load a whole configuration.
+///
+/// # Arguments
+///
+/// * `config_json` - Configuration JSON string
+/// * `section_names` - Section names, matched exactly (case-sensitive)
+///
+/// # Returns
+///
+/// Returns a map of section name to the section's value exactly as stored (an
+/// array of rows, but also `null` or an object when that is what is stored). A
+/// name that is not in the configuration is left out of the map.
+///
+/// # Errors
+///
+/// * `JsonParse` - the configuration is not valid JSON
+/// * `NotFound` - the configuration has no `G2_CONFIG` object
+///
+/// # Example
+///
+/// ```
+/// use sz_configtool_lib::config_sections;
+///
+/// let config = r#"{"G2_CONFIG": {"CFG_ATTR": [{"ATTR_ID": 1}], "CFG_DSRC": []}}"#;
+/// let names = vec!["CFG_ATTR".to_string(), "CFG_NONE".to_string()];
+/// let sections = config_sections::get_config_sections(config, names).unwrap();
+/// assert_eq!(sections["CFG_ATTR"][0]["ATTR_ID"], 1);
+/// assert!(!sections.contains_key("CFG_NONE"));
+/// ```
+pub fn get_config_sections(
+    config_json: &str,
+    section_names: Vec<String>,
+) -> Result<Map<String, Value>> {
+    let mut config_data: Value = serde_json::from_str(config_json)?;
+    let stored = config_data
+        .get_mut("G2_CONFIG")
+        .and_then(Value::as_object_mut)
+        .ok_or_else(|| SzConfigError::NotFound("G2_CONFIG object not found".to_string()))?;
+
+    Ok(section_names
+        .into_iter()
+        .filter_map(|name| stored.swap_remove(&name).map(|section| (name, section)))
+        .collect())
 }
 
 /// Report whether a configuration section is empty.
@@ -456,6 +504,38 @@ mod tests {
                     .is_empty()
             );
         }
+    }
+
+    #[test]
+    fn test_get_config_sections_returns_sections_as_stored() {
+        let config = r#"{"G2_CONFIG": {
+            "CFG_ATTR": [{"ATTR_ID": 2}, {"ATTR_ID": 1}],
+            "CFG_DSRC": [], "CFG_NULL": null, "SETTINGS": {"A": 1}, "CFG_OTHER": [1]}}"#;
+        let names = [
+            "SETTINGS", "CFG_ATTR", "CFG_NONE", "CFG_DSRC", "CFG_NULL", "CFG_ATTR",
+        ];
+        let sections = get_config_sections(config, names.map(String::from).to_vec()).unwrap();
+        assert_eq!(
+            Value::Object(sections),
+            json!({
+                "SETTINGS": {"A": 1}, "CFG_ATTR": [{"ATTR_ID": 2}, {"ATTR_ID": 1}],
+                "CFG_DSRC": [], "CFG_NULL": null
+            })
+        );
+    }
+
+    #[test]
+    fn test_get_config_sections_without_g2_config_object_is_not_found() {
+        for config in ["{}", "[]", r#"{"G2_CONFIG": null}"#, r#"{"G2_CONFIG": []}"#] {
+            let err = get_config_sections(config, vec!["CFG_ATTR".to_string()]).unwrap_err();
+            assert_eq!(err.kind(), SzErrorKind::NotFound);
+        }
+    }
+
+    #[test]
+    fn test_get_config_sections_invalid_json() {
+        let err = get_config_sections("not json", Vec::new()).unwrap_err();
+        assert_eq!(err.kind(), SzErrorKind::JsonParse);
     }
 
     #[test]

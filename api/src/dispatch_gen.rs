@@ -49,6 +49,7 @@ pub const FUNCTION_NAMES: &[&str] = &[
     "add_config_section",
     "remove_config_section",
     "get_config_section",
+    "get_config_sections",
     "config_section_is_empty",
     "list_config_sections",
     "remove_config_section_field",
@@ -186,6 +187,7 @@ pub(crate) fn lookup(name: &str) -> Option<Handler> {
         "add_config_section" => Some(call_add_config_section),
         "remove_config_section" => Some(call_remove_config_section),
         "get_config_section" => Some(call_get_config_section),
+        "get_config_sections" => Some(call_get_config_sections),
         "config_section_is_empty" => Some(call_config_section_is_empty),
         "list_config_sections" => Some(call_list_config_sections),
         "remove_config_section_field" => Some(call_remove_config_section_field),
@@ -690,6 +692,15 @@ fn call_get_config_section(config: &str, args: &Args<'_>) -> Result<Output, ApiE
         config,
         args.req_str("section_name")?,
         args.opt_str("filter")?,
+    )?;
+    crate::output::json(result)
+}
+
+fn call_get_config_sections(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
+    args.check_known(&["section_names"])?;
+    let result = sz_configtool_lib::config_sections::get_config_sections(
+        config,
+        args.req_str_list("section_names")?,
     )?;
     crate::output::json(result)
 }

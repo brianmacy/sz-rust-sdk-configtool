@@ -5307,6 +5307,77 @@
     },
     {
       "group": "config_sections",
+      "name": "get_sections_as_stored_and_skips_unknown",
+      "steps": [
+        {
+          "fn": "get_config_sections",
+          "args": {
+            "section_names": [
+              "CFG_A",
+              "CFG_N",
+              "CFG_O",
+              "CFG_NOPE"
+            ]
+          },
+          "config_literal": "{\"G2_CONFIG\": {\"CFG_A\": [{\"ID\": 2}, {\"ID\": 1}], \"CFG_N\": null, \"CFG_O\": {\"X\": 1}}}",
+          "expect": {
+            "kind": "json",
+            "result": {
+              "CFG_A": [
+                {
+                  "ID": 2
+                },
+                {
+                  "ID": 1
+                }
+              ],
+              "CFG_N": null,
+              "CFG_O": {
+                "X": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "group": "config_sections",
+      "name": "get_sections_without_g2_config_is_not_found",
+      "steps": [
+        {
+          "fn": "get_config_sections",
+          "args": {
+            "section_names": [
+              "CFG_A"
+            ]
+          },
+          "config_literal": "{}",
+          "expect": {
+            "error": "NOT_FOUND"
+          }
+        }
+      ]
+    },
+    {
+      "group": "config_sections",
+      "name": "get_sections_invalid_json_is_json_parse",
+      "steps": [
+        {
+          "fn": "get_config_sections",
+          "args": {
+            "section_names": [
+              "CFG_A"
+            ]
+          },
+          "config_literal": "not json",
+          "expect": {
+            "error": "JSON_PARSE"
+          }
+        }
+      ]
+    },
+    {
+      "group": "config_sections",
       "name": "get_filter_is_case_insensitive",
       "steps": [
         {

@@ -502,6 +502,17 @@ export const configToolRouter = t.router({
       }),
     ),
   /**
+   * Get several sections as stored, with one parse of the configuration.
+   */
+  getConfigSections: t.procedure
+    .input(schemas.getConfigSectionsInput)
+    .query(({ input }) =>
+      szCall(() => {
+        const { config, ...options } = input;
+        return api.getConfigSections(config, options);
+      }),
+    ),
+  /**
    * Report whether a top-level section is empty (null or []).
    */
   configSectionIsEmpty: t.procedure

@@ -54,6 +54,7 @@ final class TypedDispatch {
             case "add_config_section" -> addConfigSection(config, in);
             case "remove_config_section" -> removeConfigSection(config, in);
             case "get_config_section" -> getConfigSection(config, in);
+            case "get_config_sections" -> getConfigSections(config, in);
             case "config_section_is_empty" -> configSectionIsEmpty(config, in);
             case "list_config_sections" -> listConfigSections(config, in);
             case "remove_config_section_field" -> removeConfigSectionField(config, in);
@@ -506,6 +507,11 @@ final class TypedDispatch {
             o.filter(Conv.str(in.get("filter")));
         }
         return Conv.json(SzConfigTool.getConfigSection(config, Conv.str(in.get("section_name")), o));
+    }
+
+    private static String[] getConfigSections(String config, Map<String, Object> in)
+            throws SzConfigToolException {
+        return Conv.json(SzConfigTool.getConfigSections(config, Conv.strList(in.get("section_names"))));
     }
 
     private static String[] configSectionIsEmpty(String config, Map<String, Object> in)

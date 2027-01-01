@@ -284,6 +284,7 @@ Manage top-level G2_CONFIG sections (add, remove, query configuration sections).
 - `add_config_section(config_json, section_name) -> Result<String>`
 - `delete_config_section(config_json, section_name) -> Result<String>`
 - `get_config_section(config_json, section_name) -> Result<Value>`
+- `get_config_sections(config_json, section_names) -> Result<Map<String, Value>>` (many sections, one parse)
 - `list_config_sections(config_json) -> Result<Vec<String>>`
 - `set_config_section(config_json, section_name, section_data) -> Result<String>`
 - `clone_config_section(config_json, source_section, new_section) -> Result<String>`

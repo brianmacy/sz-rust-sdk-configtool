@@ -2030,6 +2030,39 @@ def get_config_section(
     )
 
 
+def get_config_sections(
+    config_json: str,
+    section_names: list[str],
+) -> str:
+    """Get several sections as stored, with one parse of the configuration.
+
+    Args:
+        config_json: The configuration JSON (opaque).
+        section_names: Names matched EXACTLY (case-sensitive), like get_config_section.
+            An unknown name is NOT an error: it is left out of the result.
+
+    Returns:
+        The result as a JSON string.
+
+    Raises:
+        SzConfigToolError: reason codes JSON_PARSE, NOT_FOUND; any call may also raise
+            INVALID_INPUT (bad arguments) or INTERNAL.
+
+    Notes:
+        Result is an object {section name: value as stored}. Unlike get_config_section,
+        a null section stays null and a non-array section is not wrapped in an array.
+        NOT_FOUND means the configuration has no G2_CONFIG object. Use this to read many
+        sections: get_config_section parses the whole configuration on every call.
+    """
+    return _core.call_json(
+        "get_config_sections",
+        config_json,
+        {
+            "section_names": section_names,
+        },
+    )
+
+
 def config_section_is_empty(
     config_json: str,
     section_name: str,
