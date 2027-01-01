@@ -1434,6 +1434,7 @@ fn test_set_feature_updates_every_field() {
             class: Some("other"),
             version: Some(9),
             rtype_id: Some(4),
+            family: None,
         },
     )
     .unwrap();
@@ -1469,6 +1470,7 @@ fn test_set_feature_unchanged_values_report_no_changes() {
         class: Some("ELECTED_ID"),
         version: Some(3),
         rtype_id: Some(0),
+        family: None,
     };
     assert_err(
         set_feature(&cfg, same),

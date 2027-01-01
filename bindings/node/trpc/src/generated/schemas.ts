@@ -425,6 +425,7 @@ export const addFeatureInput = z.strictObject({
   version: z.union([z.int(), z.bigint()]).optional(),
   rtypeId: z.union([z.int(), z.bigint()]).optional(),
   id: z.union([z.int(), z.bigint()]).optional(),
+  family: z.string().optional(),
 });
 
 /** Input of `deleteFeature`. */
@@ -457,6 +458,7 @@ export const setFeatureInput = z.strictObject({
   class: z.string().optional(),
   version: z.union([z.int(), z.bigint()]).optional(),
   rtypeId: z.union([z.int(), z.bigint()]).optional(),
+  family: z.string().optional(),
 });
 
 /** Input of `addFeatureComparison`. */

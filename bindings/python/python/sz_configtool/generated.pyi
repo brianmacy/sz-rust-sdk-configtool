@@ -2169,6 +2169,7 @@ def add_feature(
     version: int | None = None,
     rtype_id: int | None = None,
     id: int | None = None,
+    family: str | None = None,
 ) -> str:
     """Add a feature (CFG_FTYPE row) with its element list (CFG_FBOM rows) and optional
     standardize/expression/comparison calls.
@@ -2229,6 +2230,8 @@ def add_feature(
             omits it. Library default when omitted: ``0``.
         id: Requested FTYPE_ID. Absent OR <= 0 means auto-allocate (max existing + 1,
             floor 1000). A taken id > 0 is ALREADY_EXISTS. ``None`` omits it.
+        family: FTYPE_FAMILY; free-form code, trimmed and uppercased. Absent or blank
+            means no family, and then no FTYPE_FAMILY key is written. ``None`` omits it.
 
     Returns:
         The modified configuration JSON string.
@@ -2296,7 +2299,8 @@ def get_feature(
         {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display =
         "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are "" when
         absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the
-        result. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
+        result. `family` is present only when the feature has one. A missing CFG_FTYPE
+        section is NOT_FOUND (never MISSING_SECTION).
     """
 
 def list_features(
@@ -2331,8 +2335,9 @@ def set_feature(
     class_: str | None = None,
     version: int | None = None,
     rtype_id: int | None = None,
+    family: str | None = None,
 ) -> str:
-    """Update a feature's flags, behavior, class, version or RTYPE_ID.
+    """Update a feature's flags, behavior, class, version, RTYPE_ID or family.
 
     Args:
         config_json: The configuration JSON (opaque).
@@ -2354,6 +2359,8 @@ def set_feature(
             ``class``. ``None`` omits it.
         version: Stored verbatim in VERSION. ``None`` omits it.
         rtype_id: Stored verbatim in RTYPE_ID; not validated. ``None`` omits it.
+        family: FTYPE_FAMILY; free-form code, trimmed and uppercased. A blank value
+            takes the feature out of its family (stored as null). ``None`` omits it.
 
     Returns:
         The modified configuration JSON string.

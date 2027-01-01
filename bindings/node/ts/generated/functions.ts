@@ -2774,6 +2774,12 @@ export interface AddFeatureOptions {
    * Wire name: `id`.
    */
   readonly id?: number | bigint;
+  /**
+   * FTYPE_FAMILY; free-form code, trimmed and uppercased. Absent or blank means no family, and then no FTYPE_FAMILY key is written.
+   *
+   * Wire name: `family`.
+   */
+  readonly family?: string;
 }
 
 const addFeatureSpec: rt.FnSpec = {
@@ -2795,6 +2801,7 @@ const addFeatureSpec: rt.FnSpec = {
     ["version", "version", false],
     ["rtypeId", "rtype_id", false],
     ["id", "id", false],
+    ["family", "family", false],
   ],
 };
 
@@ -2876,7 +2883,7 @@ const getFeatureSpec: rt.FnSpec = {
  * Get one feature as a display summary including its elementList.
  *
  * @remarks
- * Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are "" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
+ * Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are "" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. `family` is present only when the feature has one. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
  *
  * Wire name: `get_feature` (group `features`).
  *
@@ -2975,6 +2982,12 @@ export interface SetFeatureOptions {
    * Wire name: `rtype_id`.
    */
   readonly rtypeId?: number | bigint;
+  /**
+   * FTYPE_FAMILY; free-form code, trimmed and uppercased. A blank value takes the feature out of its family (stored as null).
+   *
+   * Wire name: `family`.
+   */
+  readonly family?: string;
 }
 
 const setFeatureSpec: rt.FnSpec = {
@@ -2991,11 +3004,12 @@ const setFeatureSpec: rt.FnSpec = {
     ["class", "class", false],
     ["version", "version", false],
     ["rtypeId", "rtype_id", false],
+    ["family", "family", false],
   ],
 };
 
 /**
- * Update a feature's flags, behavior, class, version or RTYPE_ID.
+ * Update a feature's flags, behavior, class, version, RTYPE_ID or family.
  *
  * @remarks
  * If no supplied value differs from the stored row (including when no update args are given) the call fails with INVALID_INPUT "No changes detected". The input config is never modified on error.

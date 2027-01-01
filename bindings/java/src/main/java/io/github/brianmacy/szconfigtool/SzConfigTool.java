@@ -3342,6 +3342,18 @@ public final class SzConfigTool {
             wire.integer("id", id);
             return this;
         }
+
+        /**
+         * <code>family</code> (str) FTYPE_FAMILY; free-form code, trimmed and uppercased. Absent
+         * or blank means no family, and then no FTYPE_FAMILY key is written.
+         *
+         * @param family the value
+         * @return this builder
+         */
+        public AddFeatureOptions family(String family) {
+            wire.str("family", family);
+            return this;
+        }
     }
 
     /**
@@ -3463,8 +3475,8 @@ public final class SzConfigTool {
      * comparison, matchKey, version, elementList}; elementList items {element, expressed,
      * compared, derived, display} sorted by EXEC_ORDER, display = "No" iff DISPLAY_LEVEL is 0.
      * standardize/expression/comparison are "" when absent. DERIVED, PERSIST_HISTORY and
-     * RTYPE_ID of the feature are NOT in the result. A missing CFG_FTYPE section is NOT_FOUND
-     * (never MISSING_SECTION).
+     * RTYPE_ID of the feature are NOT in the result. <code>family</code> is present only when
+     * the feature has one. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
      *
      * <p>Wire name: {@code get_feature}; group: {@code features}.
      *
@@ -3605,10 +3617,22 @@ public final class SzConfigTool {
             wire.integer("rtype_id", rtypeId);
             return this;
         }
+
+        /**
+         * <code>family</code> (str) FTYPE_FAMILY; free-form code, trimmed and uppercased. A blank
+         * value takes the feature out of its family (stored as null).
+         *
+         * @param family the value
+         * @return this builder
+         */
+        public SetFeatureOptions family(String family) {
+            wire.str("family", family);
+            return this;
+        }
     }
 
     /**
-     * Update a feature's flags, behavior, class, version or RTYPE_ID.
+     * Update a feature's flags, behavior, class, version, RTYPE_ID or family.
      *
      * <p>Notes:
      * If no supplied value differs from the stored row (including when no update args are

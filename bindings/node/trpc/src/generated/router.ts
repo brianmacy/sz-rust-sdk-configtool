@@ -773,7 +773,7 @@ export const configToolRouter = t.router({
       szCall(() => api.listFeatures(input.config)),
     ),
   /**
-   * Update a feature's flags, behavior, class, version or RTYPE_ID.
+   * Update a feature's flags, behavior, class, version, RTYPE_ID or family.
    */
   setFeature: t.procedure
     .input(schemas.setFeatureInput)

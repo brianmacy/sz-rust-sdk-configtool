@@ -1620,6 +1620,8 @@ struct AddFeatureOptions {
     std::optional<std::int64_t> rtype_id{};
     /// Wire arg `id` (int). Requested FTYPE_ID. Absent OR \<= 0 means auto-allocate (max existing + 1, floor 1000). A taken id \> 0 is ALREADY_EXISTS.
     std::optional<std::int64_t> id{};
+    /// Wire arg `family` (str). FTYPE_FAMILY; free-form code, trimmed and uppercased. Absent or blank means no family, and then no FTYPE_FAMILY key is written.
+    std::optional<std::string> family{};
 };
 
 /// @brief Add a feature (CFG_FTYPE row) with its element list (CFG_FBOM rows) and optional standardize/expression/comparison calls.
@@ -1675,6 +1677,9 @@ struct AddFeatureOptions {
     if (options.id) {
         sz_args.Int("id", *options.id);
     }
+    if (options.family) {
+        sz_args.Str("family", *options.family);
+    }
     auto sz_env = detail::Call("add_feature", config_json, sz_args.Finish(), ResultKind::Config);
     return std::move(sz_env.config);
 }
@@ -1696,7 +1701,7 @@ struct AddFeatureOptions {
 
 /// @brief Get one feature as a display summary including its elementList.
 ///
-/// Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are "" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
+/// Result {id, feature, class, behavior, anonymize, candidates, standardize, expression, comparison, matchKey, version, elementList}; elementList items {element, expressed, compared, derived, display} sorted by EXEC_ORDER, display = "No" iff DISPLAY_LEVEL is 0. standardize/expression/comparison are "" when absent. DERIVED, PERSIST_HISTORY and RTYPE_ID of the feature are NOT in the result. `family` is present only when the feature has one. A missing CFG_FTYPE section is NOT_FOUND (never MISSING_SECTION).
 ///
 /// @param config_json Configuration JSON (opaque; passed byte-exact).
 /// @param feature Wire arg `feature` (str). Integer string (after trim) = FTYPE_ID; otherwise a code, uppercased.
@@ -1742,9 +1747,11 @@ struct SetFeatureOptions {
     std::optional<std::int64_t> version{};
     /// Wire arg `rtype_id` (int). Stored verbatim in RTYPE_ID; not validated.
     std::optional<std::int64_t> rtype_id{};
+    /// Wire arg `family` (str). FTYPE_FAMILY; free-form code, trimmed and uppercased. A blank value takes the feature out of its family (stored as null).
+    std::optional<std::string> family{};
 };
 
-/// @brief Update a feature's flags, behavior, class, version or RTYPE_ID.
+/// @brief Update a feature's flags, behavior, class, version, RTYPE_ID or family.
 ///
 /// If no supplied value differs from the stored row (including when no update args are given) the call fails with INVALID_INPUT "No changes detected". The input config is never modified on error.
 ///
@@ -1782,6 +1789,9 @@ struct SetFeatureOptions {
     }
     if (options.rtype_id) {
         sz_args.Int("rtype_id", *options.rtype_id);
+    }
+    if (options.family) {
+        sz_args.Str("family", *options.family);
     }
     auto sz_env = detail::Call("set_feature", config_json, sz_args.Finish(), ResultKind::Config);
     return std::move(sz_env.config);

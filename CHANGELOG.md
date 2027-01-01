@@ -18,6 +18,13 @@ and the Rust API is additive only within `4.x` (README, "Versioning").
   `datasources::list_data_source_interests` / `get_data_source_interest` (CFG_DSRC_INTEREST).
   Available in `invoke`, every binding and as six new typed C exports
   (`SzConfigTool_listRelationshipClasses`, ...); `SZCONFIGTOOL_ABI_VERSION` stays 2.
+- Feature family (`CFG_FTYPE.FTYPE_FAMILY`): `add_feature` and `set_feature` take an optional
+  `family`, in the Rust API, the command processor, the C ABI JSON and every binding. The code is
+  trimmed and uppercased. In `set_feature` a blank value takes the feature out of its family.
+  `get_feature` and `list_features` show `family` only when it is set, and edits that do not name
+  it keep it, so configurations without families read and save as before. `AddFeatureParams` and
+  `SetFeatureParams` gained a public `family` field and a `with_family` builder: exhaustive struct
+  literals must add the field; builder / `..Default::default()` callers are unaffected.
 
 ### Security
 

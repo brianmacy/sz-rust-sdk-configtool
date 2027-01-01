@@ -906,7 +906,7 @@ fn call_render_config(config: &str, args: &Args<'_>) -> Result<Output, ApiError>
 }
 
 fn call_add_feature(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
-    args.check_known(&["feature", "element_list", "class", "behavior", "candidates", "anonymize", "derived", "history", "matchkey", "standardize", "expression", "comparison", "version", "rtype_id", "id"])?;
+    args.check_known(&["feature", "element_list", "class", "behavior", "candidates", "anonymize", "derived", "history", "matchkey", "standardize", "expression", "comparison", "version", "rtype_id", "id", "family"])?;
     let result = sz_configtool_lib::features::add_feature(
         config,
         sz_configtool_lib::features::AddFeatureParams {
@@ -925,6 +925,7 @@ fn call_add_feature(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
             version: args.opt_int("version")?,
             rtype_id: args.opt_int("rtype_id")?,
             id: args.opt_int("id")?,
+            family: args.opt_str("family")?,
         },
     )?;
     Ok(Output::Config(result))
@@ -957,7 +958,7 @@ fn call_list_features(config: &str, args: &Args<'_>) -> Result<Output, ApiError>
 }
 
 fn call_set_feature(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
-    args.check_known(&["feature", "candidates", "anonymize", "derived", "history", "matchkey", "behavior", "class", "version", "rtype_id"])?;
+    args.check_known(&["feature", "candidates", "anonymize", "derived", "history", "matchkey", "behavior", "class", "version", "rtype_id", "family"])?;
     let result = sz_configtool_lib::features::set_feature(
         config,
         sz_configtool_lib::features::SetFeatureParams {
@@ -971,6 +972,7 @@ fn call_set_feature(config: &str, args: &Args<'_>) -> Result<Output, ApiError> {
             class: args.opt_str("class")?,
             version: args.opt_int("version")?,
             rtype_id: args.opt_int("rtype_id")?,
+            family: args.opt_str("family")?,
         },
     )?;
     Ok(Output::Config(result))
